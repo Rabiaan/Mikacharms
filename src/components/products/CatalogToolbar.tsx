@@ -2,10 +2,19 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { FilterIcon } from "@/components/site/icons";
+import Select from "@/components/ui/Select";
 import { siteConfig } from "@/config/site";
-import { FilterIcon, SortIcon } from "@/components/site/icons";
+import type { ProductSort } from "@/lib/products";
 
-export default function CatalogToolbar({ count }: { count: number }) {
+const sortOptions: { value: ProductSort; label: string }[] = [
+  { value: "featured", label: "Featured" },
+  { value: "price-low", label: "Price: Low to High" },
+  { value: "price-high", label: "Price: High to Low" },
+  { value: "rating", label: "Highest Rated" }
+];
+
+export default function CatalogToolbar({ count, sort }: { count: number; sort: ProductSort }) {
   const router = useRouter();
 
   return (
@@ -50,23 +59,18 @@ export default function CatalogToolbar({ count }: { count: number }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-4 self-end sm:self-auto">
+        <div className="flex w-full items-center justify-end gap-4 self-end sm:w-auto sm:self-auto">
           <span className="text-[11px] text-[#7A7163] tracking-wider uppercase">
             {count} {count === 1 ? "Creation" : "Creations"}
           </span>
-          <div className="flex items-center gap-1.5 bg-[#E3DDD2] rounded-none px-3 py-1 text-[11px]">
-            <SortIcon className="h-3 w-3 text-[#6D6456]" />
-            <select
-              aria-label="Sort products"
-              defaultValue="featured"
-              onChange={(event) => router.push(`${siteConfig.routes.shop}?sort=${event.target.value}`)}
-              className="bg-transparent border-none outline-hidden text-[#201E1C] uppercase tracking-wider cursor-pointer text-[11px] font-medium"
-            >
-              <option value="featured">Sort: Featured</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
-              <option value="rating">Highest Rated</option>
-            </select>
+          <div className="w-full sm:w-auto">
+            <Select
+              label="Sort by"
+              shortLabel="Sort"
+              value={sort}
+              options={sortOptions}
+              onChange={(value) => router.push(`${siteConfig.routes.shop}?sort=${value}`)}
+            />
           </div>
         </div>
       </div>

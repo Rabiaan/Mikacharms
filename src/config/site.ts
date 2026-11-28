@@ -87,12 +87,12 @@ const tickerWords = {
 
 export const siteConfig = {
   brand: {
-    name: "MIKACHARMS",
-    displayName: "MIKACHARMS",
-    title: "MIKACHARMS | Celestial Haute Joaillerie & Fine Jewelry",
+    name: "MIKUCHARMS",
+    displayName: "MIKUCHARMS",
+    title: "MIKUCHARMS | Celestial Haute Joaillerie & Fine Jewelry",
     description:
       "Discover exquisite jewelry inspired by the beauty of the heavens. Timeless high jewelry crafted for life's most precious moments.",
-    email: "[PLACEHOLDER]@mikacharms.example",
+    email: "[PLACEHOLDER]@mikucharms.example",
     phone: "[PLACEHOLDER]",
     address: "[PLACEHOLDER]"
   },
@@ -134,9 +134,9 @@ export const siteConfig = {
     ]
   ] satisfies SiteLink[][],
   socialLinks: [
-    { label: "Facebook", href: "https://facebook.com", icon: "facebook" },
-    { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
-    { label: "Pinterest", href: "https://pinterest.com", icon: "pinterest" }
+    { label: "Facebook", href: "#[PLACEHOLDER]", icon: "facebook" },
+    { label: "Instagram", href: "#[PLACEHOLDER]", icon: "instagram" },
+    { label: "Pinterest", href: "#[PLACEHOLDER]", icon: "pinterest" }
   ] satisfies SocialLink[],
   utilityLinks: [
     { label: "Track order", href: routes.trackOrder },

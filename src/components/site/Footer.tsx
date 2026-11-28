@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { BrandWordmark, FacebookIcon, InstagramIcon, PinterestIcon } from "@/components/site/icons";
+import IconButton from "@/components/ui/IconButton";
 
 const socialIcons = {
   facebook: FacebookIcon,
@@ -28,16 +29,16 @@ export default function Footer() {
               {siteConfig.socialLinks.map((link) => {
                 const Icon = socialIcons[link.icon];
                 return (
-                  <a
+                  <IconButton
                     key={link.label}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${siteConfig.brand.name} on ${link.label}`}
-                    className="w-7 h-7 rounded-none border border-[#FAF8F5]/80 hover:border-white hover:bg-white hover:text-[#C8BDB0] flex items-center justify-center transition-all"
+                    className="icon-btn--on-dark"
                   >
-                    <Icon className="w-3.5 h-3.5" />
-                  </a>
+                    <Icon />
+                  </IconButton>
                 );
               })}
             </div>

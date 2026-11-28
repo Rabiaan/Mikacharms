@@ -13,6 +13,7 @@ import {
   SearchIcon,
   UserIcon
 } from "@/components/site/icons";
+import IconButton from "@/components/ui/IconButton";
 import { createClient } from "@/lib/supabase/client";
 
 export default function Navbar() {
@@ -108,54 +109,51 @@ export default function Navbar() {
             </span>
           </button>
 
-          <div className="flex items-center gap-4 sm:gap-6 text-[#FAF8F5]">
-            <button
-              type="button"
+          <div className="flex items-center gap-1 sm:gap-2 text-[#FAF8F5]">
+            <IconButton
               onClick={() => setSearchOpen(true)}
-              className="text-[#FAF8F5] hover:text-white transition-colors p-1"
               aria-label="Search creations"
+              className="icon-btn--on-dark icon-btn--bare"
             >
-              <SearchIcon className="h-[17px] w-[17px]" />
-            </button>
+              <SearchIcon />
+            </IconButton>
 
-            <Link
+            <IconButton
               href={siteConfig.routes.wishlist}
-              className="relative text-[#FAF8F5] hover:text-white transition-colors p-1"
               aria-label={`Saved creations, ${wishlistCount} items`}
+              className="icon-btn--on-dark icon-btn--bare"
             >
-              <HeartIcon className="h-[17px] w-[17px]" />
+              <HeartIcon />
               {wishlistCount > 0 ? (
-                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-[#201E1C] text-[#FAF8F5] text-[8px] font-bold rounded-none flex items-center justify-center">
+                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-[#201E1C] text-[#FAF8F5] text-[8px] font-bold rounded-full flex items-center justify-center">
                   {wishlistCount > 99 ? "99" : wishlistCount}
                 </span>
               ) : null}
-            </Link>
+            </IconButton>
 
-            <button
-              type="button"
+            <IconButton
               onClick={() => setCartOpen(true)}
-              className="relative text-[#FAF8F5] hover:text-white transition-colors p-1"
               aria-label={`Shopping bag, ${cartCount} items`}
+              className="icon-btn--on-dark icon-btn--bare"
             >
-              <BagIcon className="h-[18px] w-[18px]" />
+              <BagIcon />
               {cartCount > 0 ? (
-                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-[#201E1C] text-[#FAF8F5] text-[8px] font-bold rounded-none flex items-center justify-center">
+                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-[#201E1C] text-[#FAF8F5] text-[8px] font-bold rounded-full flex items-center justify-center">
                   {cartCount > 99 ? "99" : cartCount}
                 </span>
               ) : null}
-            </button>
+            </IconButton>
 
             <div ref={accountRef} className="relative">
-              <button
-                type="button"
+              <IconButton
                 onClick={() => setAccountOpen((open) => !open)}
                 aria-expanded={accountOpen}
                 aria-controls="account-menu"
                 aria-label="Account and VIP Salon"
-                className="text-[#FAF8F5] hover:text-white transition-colors p-0.5 rounded-none border border-[#FAF8F5]/80 hover:border-white"
+                className="icon-btn--on-dark icon-btn--bare"
               >
-                <UserIcon className="m-0.5 h-[15px] w-[15px]" />
-              </button>
+                <UserIcon />
+              </IconButton>
 
               {accountOpen ? (
                 <div
@@ -209,16 +207,15 @@ export default function Navbar() {
         <div className="flex h-full flex-col px-6 sm:px-12 py-6 sm:py-8">
           <div className="flex items-center justify-between">
             <BrandWordmark data-menu-item className="font-serif text-lg sm:text-xl font-light uppercase tracking-[0.32em]" />
-            <button
+            <IconButton
               id="menu-close"
               data-menu-item
-              type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close menu"
-              className="flex h-9 w-9 items-center justify-center rounded-none border border-white/30 text-[#FAF8F5] transition-colors hover:border-white hover:bg-white/10"
+              className="icon-btn--on-dark icon-btn--bare"
             >
-              <CloseIcon className="h-4 w-4" />
-            </button>
+              <CloseIcon />
+            </IconButton>
           </div>
 
           <div className="flex flex-1 items-center justify-center py-8">

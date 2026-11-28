@@ -41,7 +41,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
       breadcrumb="Shop"
       wide
     >
-      <CatalogToolbar count={products.length} />
+      <CatalogToolbar count={products.length} sort={sort} />
       <ProductGrid products={products} />
     </PageShell>
   );

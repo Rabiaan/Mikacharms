@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import ProductCard from "@/components/products/ProductCard";
-import { ArrowRightIcon, FilterIcon, SortIcon } from "@/components/site/icons";
+import { ArrowRightIcon, FilterIcon } from "@/components/site/icons";
+import Select from "@/components/ui/Select";
 import { siteConfig } from "@/config/site";
+import type { ProductSort } from "@/lib/products";
 import type { HomeCatalogProduct, ProductCatalogTab, ProductMetalValue } from "@/types/product";
 
-type HomeSort = "featured" | "price-low" | "price-high" | "rating";
-
-const sortOptions: { value: HomeSort; label: string }[] = [
-  { value: "featured", label: "Sort: Featured" },
+const sortOptions: { value: ProductSort; label: string }[] = [
+  { value: "featured", label: "Featured" },
   { value: "price-low", label: "Price: Low to High" },
   { value: "price-high", label: "Price: High to Low" },
   { value: "rating", label: "Highest Rated" }
@@ -23,7 +23,7 @@ function metalValueFromHref(href: string): ProductMetalValue | "all" {
   return metalValues.find((metal) => href.endsWith(`metal=${metal}`)) ?? "all";
 }
 
-function sortProductsForHome(products: HomeCatalogProduct[], sort: HomeSort): HomeCatalogProduct[] {
+function sortProductsForHome(products: HomeCatalogProduct[], sort: ProductSort): HomeCatalogProduct[] {
   const sorted = [...products];
   if (sort === "price-low") {
     return sorted.sort((a, b) => a.price - b.price);
@@ -42,7 +42,7 @@ export default function ProductCatalogTabs({ tabs }: { tabs: ProductCatalogTab[]
   const [renderedIndex, setRenderedIndex] = useState(0);
   const [phase, setPhase] = useState<"idle" | "out" | "in">("idle");
   const [metal, setMetal] = useState<ProductMetalValue | "all">("all");
-  const [sort, setSort] = useState<HomeSort>("featured");
+  const [sort, setSort] = useState<ProductSort>("featured");
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
   const [indicatorReady, setIndicatorReady] = useState(false);
@@ -254,24 +254,12 @@ export default function ProductCatalogTabs({ tabs }: { tabs: ProductCatalogTab[]
           })}
         </div>
 
-        <div className="flex items-center gap-4 self-end sm:self-auto">
+        <div className="flex w-full items-center justify-end gap-4 self-end sm:w-auto sm:self-auto">
           <span role="status" aria-live="polite" className="font-sans text-[11px] uppercase tracking-wider text-[#7A7163]">
             {visibleProducts.length} of {renderedTab.total} Creations
           </span>
-          <div className="flex items-center gap-1.5 rounded-none bg-[#E3DDD2] px-3 py-1 text-[11px]">
-            <SortIcon className="h-3 w-3 text-[#6D6456]" />
-            <select
-              aria-label="Sort products"
-              value={sort}
-              onChange={(event) => setSort(event.target.value as HomeSort)}
-              className="cursor-pointer border-none bg-transparent font-sans text-[11px] font-medium uppercase tracking-wider text-[#201E1C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#201E1C]"
-            >
-              {sortOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+          <div className="w-full sm:w-auto">
+            <Select label="Sort by" shortLabel="Sort" value={sort} options={sortOptions} onChange={setSort} />
           </div>
         </div>
       </div>

@@ -130,6 +130,255 @@ a.rounded-none {
   text-transform: uppercase;
 }
 
+.icon-btn {
+  --icon-btn-bg: transparent;
+  --icon-btn-fg: var(--color-ink);
+  --icon-btn-border: var(--color-line);
+  --icon-btn-hover-bg: var(--color-ink);
+  --icon-btn-hover-fg: var(--color-paper);
+  --icon-btn-hover-border: var(--color-ink);
+
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--icon-btn-border);
+  border-radius: 9999px;
+  background-color: var(--icon-btn-bg);
+  color: var(--icon-btn-fg);
+  text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, opacity 200ms ease, transform 200ms ease;
+}
+
+.icon-btn > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-btn:hover {
+  border-color: var(--icon-btn-hover-border);
+  background-color: var(--icon-btn-hover-bg);
+  color: var(--icon-btn-hover-fg);
+}
+
+.icon-btn:focus-visible {
+  border-radius: 9999px;
+  outline: 2px solid var(--icon-btn-hover-border);
+  outline-offset: 2px;
+}
+
+.icon-btn--on-light {
+  --icon-btn-fg: var(--color-ink);
+  --icon-btn-border: var(--color-line);
+  --icon-btn-hover-bg: var(--color-ink);
+  --icon-btn-hover-fg: var(--color-paper);
+  --icon-btn-hover-border: var(--color-ink);
+}
+
+.icon-btn--on-dark {
+  --icon-btn-fg: var(--color-paper);
+  --icon-btn-border: var(--color-paper);
+  --icon-btn-hover-bg: var(--color-paper);
+  --icon-btn-hover-fg: var(--color-ink);
+  --icon-btn-hover-border: var(--color-paper);
+}
+
+.icon-btn--on-image {
+  --icon-btn-bg: rgba(250, 248, 245, 0.2);
+  --icon-btn-fg: var(--color-paper);
+  --icon-btn-border: rgba(250, 248, 245, 0.8);
+  --icon-btn-hover-bg: var(--color-paper);
+  --icon-btn-hover-fg: var(--color-ink);
+  --icon-btn-hover-border: var(--color-paper);
+}
+
+.icon-btn--solid-dark {
+  --icon-btn-bg: var(--color-ink);
+  --icon-btn-fg: var(--color-paper);
+  --icon-btn-border: var(--color-ink);
+  --icon-btn-hover-bg: #000000;
+  --icon-btn-hover-fg: var(--color-paper);
+  --icon-btn-hover-border: #000000;
+}
+
+.icon-btn--saved {
+  --icon-btn-bg: var(--color-ink);
+  --icon-btn-fg: #f87171;
+  --icon-btn-border: var(--color-ink);
+  --icon-btn-hover-bg: #000000;
+  --icon-btn-hover-fg: #f87171;
+  --icon-btn-hover-border: #000000;
+}
+
+.icon-btn--bare {
+  --icon-btn-border: transparent;
+  --icon-btn-hover-bg: transparent;
+  --icon-btn-hover-fg: var(--color-ink);
+  --icon-btn-hover-border: transparent;
+  border-radius: 0;
+}
+
+#menu-close.icon-btn--bare {
+  --icon-btn-hover-fg: var(--color-stone);
+}
+
+.custom-select {
+  --select-shift: 6px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.custom-select-trigger {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding: 0.25rem 0.6rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.custom-select-trigger:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.custom-select-chevron {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  transform: rotate(0deg);
+  transition: transform 200ms ease-out;
+}
+
+.custom-select-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.custom-select-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  width: max-content;
+  min-width: 100%;
+  max-height: min(17.5rem, calc(100vh - 8rem));
+  overflow-y: auto;
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  background-color: var(--color-paper);
+  box-shadow: 0 10px 30px rgb(32 30 28 / 14%);
+  color: var(--color-ink);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.custom-select-panel[data-placement="top"] {
+  --select-shift: -6px;
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.custom-select-panel[data-state="open"] {
+  animation: custom-select-in 180ms ease-out both;
+}
+
+.custom-select-panel[data-state="closed"] {
+  animation: custom-select-out 180ms ease-out both;
+}
+
+.custom-select-option {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.85rem;
+  color: var(--color-ink);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.custom-select-option:hover,
+.custom-select-option[data-active="true"] {
+  background-color: var(--color-line);
+}
+
+.custom-select-option[data-selected="true"],
+.custom-select-option[data-selected="true"]:hover,
+.custom-select-option[data-selected="true"][data-active="true"] {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.custom-select-option svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.custom-select ::selection {
+  background-color: transparent;
+  color: inherit;
+}
+
+@keyframes custom-select-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--select-shift));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes custom-select-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--select-shift));
+  }
+}
+
+@media (max-width: 639px) {
+  .custom-select {
+    width: 100%;
+  }
+
+  .custom-select-panel {
+    width: 100%;
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -171,8 +420,14 @@ a.rounded-none {
 
 @media (prefers-reduced-motion: reduce) {
   .catalog-card-out,
-  .catalog-card-in {
+  .catalog-card-in,
+  .custom-select-panel[data-state="open"],
+  .custom-select-panel[data-state="closed"] {
     animation: none;
+  }
+
+  .custom-select-chevron {
+    transition: none;
   }
 }
 

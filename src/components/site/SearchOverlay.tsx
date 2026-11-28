@@ -6,6 +6,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { useStore } from "@/hooks/useStore";
 import { CloseIcon, SearchIcon } from "@/components/site/icons";
+import IconButton from "@/components/ui/IconButton";
 
 export default function SearchOverlay() {
   const { searchOpen, setSearchOpen } = useStore();
@@ -44,14 +45,13 @@ export default function SearchOverlay() {
       <div className="mx-auto mt-24 w-[min(92vw,720px)] rounded-none border border-[#D8D0C3] bg-[#FAF8F5] p-6 shadow-2xl sm:p-8">
         <div className="flex items-center justify-between gap-4">
           <p className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">Search Creations</p>
-          <button
-            type="button"
+          <IconButton
             onClick={() => setSearchOpen(false)}
             aria-label="Close search"
-            className="flex h-9 w-9 items-center justify-center rounded-none border border-[#D8D0C3] text-[#4A443C] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
+            className="icon-btn--on-light"
           >
-            <CloseIcon className="h-4 w-4" />
-          </button>
+            <CloseIcon />
+          </IconButton>
         </div>
 
         <form onSubmit={onSubmit} className="mt-6 flex items-center gap-3 border-b border-[#201E1C] pb-3">

@@ -2,6 +2,7 @@
 
 import { useStore } from "@/hooks/useStore";
 import { CloseIcon } from "@/components/site/icons";
+import IconButton from "@/components/ui/IconButton";
 
 export default function Toast() {
   const { toasts, dismissToast } = useStore();
@@ -16,14 +17,13 @@ export default function Toast() {
           className="flex items-start justify-between gap-4 rounded-none border border-[#D8D0C3] bg-[#FAF8F5] px-4 py-3 font-sans text-xs text-[#4A443C] shadow-xl"
         >
           <span className="leading-relaxed">{toast.message}</span>
-          <button
-            type="button"
+          <IconButton
             aria-label="Dismiss notification"
             onClick={() => dismissToast(toast.id)}
-            className="text-[#8A8174] transition-colors hover:text-[#201E1C]"
+            className="icon-btn--on-light"
           >
-            <CloseIcon className="h-4 w-4" />
-          </button>
+            <CloseIcon />
+          </IconButton>
         </div>
       ))}
     </div>

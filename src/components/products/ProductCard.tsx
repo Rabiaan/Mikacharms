@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useStore } from "@/hooks/useStore";
 import { BagIcon, CloseIcon, HeartFilledIcon, HeartIcon, SparkleIcon } from "@/components/site/icons";
+import IconButton from "@/components/ui/IconButton";
 import { formatCompactMoney } from "@/lib/utils";
 import type { ProductCardProduct } from "@/types/product";
 
@@ -61,19 +62,14 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
           ) : null}
         </div>
 
-        <button
-          type="button"
+        <IconButton
           onClick={() => toggleWishlist(product)}
           aria-label={`${saved ? "Remove" : "Save"} ${product.name} ${saved ? "from" : "to"} wishlist`}
           aria-pressed={saved}
-          className={`absolute top-3 right-3 w-8 h-8 rounded-none flex items-center justify-center transition-all duration-200 z-20 ${
-            saved
-              ? "bg-[#201E1C] text-red-400 opacity-100"
-              : "bg-[#F7F5F0]/80 backdrop-blur-sm text-[#201E1C] hover:bg-[#201E1C] hover:text-[#F7F5F0] opacity-100 md:opacity-0 md:group-hover:opacity-100 md:-translate-y-1 md:group-hover:translate-y-0 focus-visible:opacity-100"
-          }`}
+          className={`absolute top-3 right-3 z-20 ${saved ? "icon-btn--saved" : "icon-btn--on-image"}`}
         >
-          {saved ? <HeartFilledIcon className="h-[15px] w-[15px]" /> : <HeartIcon className="h-[15px] w-[15px]" />}
-        </button>
+          {saved ? <HeartFilledIcon /> : <HeartIcon />}
+        </IconButton>
 
         <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-20">
           <button
@@ -114,14 +110,13 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
             </div>
             <span className="text-[10px] text-[#857B6C] uppercase tracking-widest">Complimentary Insured Shipping</span>
           </div>
-          <button
-            type="button"
+          <IconButton
             onClick={() => addToCart(product)}
             aria-label={`Add ${product.name} to bag`}
-            className="relative z-20 w-9 h-9 shrink-0 rounded-none flex items-center justify-center transition-all bg-[#201E1C] hover:bg-[#000000] text-[#F7F5F0] opacity-100 md:opacity-0 md:group-hover:opacity-100 md:translate-y-1 md:group-hover:translate-y-0 focus-visible:opacity-100"
+            className="relative z-20 icon-btn--solid-dark"
           >
-            <BagIcon className="h-[14px] w-[14px]" />
-          </button>
+            <BagIcon />
+          </IconButton>
         </div>
       </div>
 
@@ -134,14 +129,13 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
                 <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#8A8174]">Quick dossier</p>
                 <h3 className="mt-2 font-qilgabe text-heading text-[#201E1C]">{product.name}</h3>
               </div>
-              <button
-                type="button"
+              <IconButton
                 onClick={() => setDossierOpen(false)}
                 aria-label="Close dossier"
-                className="flex h-8 w-8 items-center justify-center rounded-none border border-[#D8D0C3] text-[#4A443C] hover:border-[#201E1C]"
+                className="icon-btn--on-light"
               >
-                <CloseIcon className="h-4 w-4" />
-              </button>
+                <CloseIcon />
+              </IconButton>
             </div>
             <ul className="mt-5 space-y-2 border-t border-[#E3DDD2] pt-5 font-sans text-xs leading-relaxed text-[#4A443C]">
               {product.specs.map((spec) => (

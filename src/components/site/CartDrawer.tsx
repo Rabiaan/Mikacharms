@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { siteConfig } from "@/config/site";
 import { useStore } from "@/hooks/useStore";
 import { ArrowRightIcon, BagIcon, CloseIcon } from "@/components/site/icons";
+import IconButton from "@/components/ui/IconButton";
 import { formatCompactMoney } from "@/lib/utils";
 
 export default function CartDrawer() {
@@ -33,14 +34,13 @@ export default function CartDrawer() {
             <BagIcon className="h-5 w-5 text-[#201E1C]" />
             <h2 className="font-serif text-title uppercase tracking-[0.12em] text-[#201E1C]">Your Bag</h2>
           </div>
-          <button
-            type="button"
+          <IconButton
             onClick={() => setCartOpen(false)}
             aria-label="Close shopping bag"
-            className="flex h-9 w-9 items-center justify-center rounded-none border border-[#D8D0C3] text-[#4A443C] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
+            className="icon-btn--on-light"
           >
-            <CloseIcon className="h-4 w-4" />
-          </button>
+            <CloseIcon />
+          </IconButton>
         </div>
 
         {cartItems.length === 0 ? (

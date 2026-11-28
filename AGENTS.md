@@ -15,6 +15,16 @@ This file is binding. Read it fully before writing any code in this repository, 
 
 ---
 
+## Background processes
+
+- Before starting a server, check that the port is free. Use port 3100 for production checks and 3000 for dev. Run npm run build first so the server serves current code.
+- Whenever you start a server, record its PID and stop it when you finish the task, using taskkill /PID <pid> /T /F. Never leave background Node processes running.
+- If the port is already in use, stop the old process first, do not start another.
+- Prefer a single script that starts the server, runs the checks, and stops the server, instead of leaving it running.
+- At the end of every task, report any process you started that is still running.
+
+---
+
 ## 1. Non-negotiables (never do these)
 
 - Never trust the client for prices, totals, discounts, stock, roles, user IDs, order status, or payment status.

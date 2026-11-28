@@ -379,6 +379,8 @@ Severity key: **Critical** = live compromise or takeover; **High** = explicit co
 
 **UI positives:** `lang="en"`; no `user-scalable=no`; 25 unique IDs with no duplicates; header/nav/main/footer landmarks; one H1 and no skipped heading levels; all 28 images have alt text; menu exposes `aria-expanded`/`aria-controls`; Escape closes menu and restores focus; GSAP reduced-motion paths exist; social links have descriptive labels and `rel="noopener noreferrer"`.
 
+**Shape convention:** All controls remain square except icon-only controls, which use the shared `IconButton` / `.icon-btn` treatment (44x44 with a circular focus ring). Most icon-only controls are circular; navbar header/menu icons are intentionally square and borderless via `icon-btn--bare`. Text buttons, quantity steppers, cards, tags, drawers, toasts, breadcrumbs, and plain-text arrow links stay square.
+
 ---
 
 ### 3.4 Code quality, architecture, and operations

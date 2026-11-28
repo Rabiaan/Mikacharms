@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import CollectionQuantity from "@/components/products/CollectionQuantity";
 import { ArrowDownIcon, ArrowRightIcon, BagIcon, SparkleIcon } from "@/components/site/icons";
+import IconButton from "@/components/ui/IconButton";
 import { formatCompactMoney } from "@/lib/utils";
 import type { ProductCardProduct } from "@/types/product";
 
@@ -23,13 +24,13 @@ export default function CollectionStory({ product }: { product?: ProductCardProd
             <p className="mt-4 max-w-[250px] font-sans text-xs sm:text-sm font-light leading-relaxed text-[#665D50]">
               Discover signature pieces from the current celestial haute joaillerie collection.
             </p>
-            <a
+            <IconButton
               href="#our-products-section"
               aria-label="Scroll to collection"
-              className="mt-6 flex h-8 w-8 items-center justify-center rounded-none border border-[#D8D0C3] text-[#665D50] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
+              className="mt-6 icon-btn--on-light"
             >
-              <ArrowDownIcon className="h-[14px] w-[14px]" />
-            </a>
+              <ArrowDownIcon />
+            </IconButton>
           </div>
 
           <div className="flex justify-center">
@@ -50,13 +51,13 @@ export default function CollectionStory({ product }: { product?: ProductCardProd
             <div className="mb-6 flex items-center gap-3">
               <span className="font-sans text-xs sm:text-sm font-light text-[#665D50]">Explore</span>
               <div className="h-px w-16 bg-[#201E1C] sm:w-20"></div>
-              <Link
+              <IconButton
                 href={siteConfig.routes.shop}
                 aria-label="Explore collection"
-                className="flex h-9 w-9 items-center justify-center rounded-none bg-[#201E1C] text-[#FAF8F5] transition-colors hover:bg-[#B89B7E]"
+                className="icon-btn--solid-dark"
               >
-                <ArrowRightIcon className="h-[14px] w-[14px]" />
-              </Link>
+                <ArrowRightIcon />
+              </IconButton>
             </div>
             <h2 className="font-serif text-display font-medium uppercase leading-[1.1] tracking-[0.04em] text-[#201E1C]">
               Summer

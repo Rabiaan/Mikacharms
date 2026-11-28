@@ -2,6 +2,7 @@
 
 import { useStore } from "@/hooks/useStore";
 import { BagIcon } from "@/components/site/icons";
+import IconButton from "@/components/ui/IconButton";
 import type { ProductCardProduct } from "@/types/product";
 
 export default function CategoryQuickAdd({
@@ -16,13 +17,12 @@ export default function CategoryQuickAdd({
   if (!product) return null;
 
   return (
-    <button
-      type="button"
+    <IconButton
       onClick={() => addToCart(product)}
       aria-label={`Add ${product.name} from ${categoryLabel} to bag`}
-      className="relative z-30 p-1.5 rounded-none bg-[#FAF8F5]/20 hover:bg-[#FAF8F5] text-[#FAF8F5] hover:text-[#201E1C] transition-all"
+      className="relative z-30 icon-btn--on-image"
     >
-      <BagIcon className="h-[13px] w-[13px]" />
-    </button>
+      <BagIcon />
+    </IconButton>
   );
 }
