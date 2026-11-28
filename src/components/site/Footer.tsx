@@ -34,7 +34,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${siteConfig.brand.name} on ${link.label}`}
-                    className="w-7 h-7 rounded-full border border-[#FAF8F5]/80 hover:border-white hover:bg-white hover:text-[#C8BDB0] flex items-center justify-center transition-all"
+                    className="w-7 h-7 rounded-none border border-[#FAF8F5]/80 hover:border-white hover:bg-white hover:text-[#C8BDB0] flex items-center justify-center transition-all"
                   >
                     <Icon className="w-3.5 h-3.5" />
                   </a>

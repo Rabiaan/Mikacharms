@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
   const { slug } = await params;
   const category = siteConfig.categoryLinks.find((item) => item.slug === slug);
   return {
-    title: category ? `${category.label} | MIKUCHARMS` : "Collection | MIKUCHARMS",
-    description: category ? `Explore MIKUCHARMS ${category.label.toLowerCase()} creations.` : undefined
+    title: category ? `${category.label} | ${siteConfig.brand.name}` : `Collection | ${siteConfig.brand.name}`,
+    description: category ? `Explore ${siteConfig.brand.name} ${category.label.toLowerCase()} creations.` : undefined
   };
 }
 
@@ -45,7 +45,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
           <Link
             key={item.slug}
             href={item.href}
-            className={`rounded-full border px-4 py-2 font-sans text-[10px] uppercase tracking-[0.16em] transition-colors ${
+            className={`rounded-none border px-4 py-2 font-sans text-[10px] uppercase tracking-[0.16em] transition-colors ${
               item.slug === category.slug
                 ? "border-[#201E1C] bg-[#201E1C] text-[#FAF8F5]"
                 : "border-[#D8D0C3] text-[#4A443C] hover:border-[#201E1C]"

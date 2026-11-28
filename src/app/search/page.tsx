@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import ProductGrid from "@/components/products/ProductGrid";
 import PageShell from "@/components/site/PageShell";
 import { searchProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Search | MIKUCHARMS",
-  description: "Find a MIKUCHARMS creation."
+  title: `Search | ${siteConfig.brand.name}`,
+  description: `Find a ${siteConfig.brand.name} creation.`
 };
 
 interface SearchPageProps {
@@ -41,7 +42,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         />
         <button
           type="submit"
-          className="rounded-full bg-[#201E1C] px-5 py-2 font-sans text-[10px] uppercase tracking-[0.16em] text-[#FAF8F5]"
+          className="rounded-none bg-[#201E1C] px-5 py-2 font-sans text-[10px] uppercase tracking-[0.16em] text-[#FAF8F5]"
         >
           Search
         </button>

@@ -39,7 +39,7 @@ export default function CatalogToolbar({ count }: { count: number }) {
             <Link
               key={filter.href}
               href={filter.href}
-              className={`px-3 py-1.5 rounded-full text-[11px] uppercase tracking-wider transition-all ${
+              className={`px-3 py-1.5 rounded-none text-[11px] uppercase tracking-wider transition-all ${
                 index === 0
                   ? "bg-[#201E1C] text-[#F7F5F0] shadow-xs font-medium"
                   : "bg-[#E3DDD2] text-[#4A443B] hover:bg-[#D8D0C3]"
@@ -54,7 +54,7 @@ export default function CatalogToolbar({ count }: { count: number }) {
           <span className="text-[11px] text-[#7A7163] tracking-wider uppercase">
             {count} {count === 1 ? "Creation" : "Creations"}
           </span>
-          <div className="flex items-center gap-1.5 bg-[#E3DDD2] rounded-full px-3 py-1 text-[11px]">
+          <div className="flex items-center gap-1.5 bg-[#E3DDD2] rounded-none px-3 py-1 text-[11px]">
             <SortIcon className="h-3 w-3 text-[#6D6456]" />
             <select
               aria-label="Sort products"

@@ -2,7 +2,7 @@ import "server-only";
 
 import { siteConfig } from "@/config/site";
 import { formatCompactMoney } from "@/lib/utils";
-import type { CategoryHighlight, ProductCardProduct } from "@/types/product";
+import type { CategoryHighlight, HomeCatalogProduct, ProductCardProduct, ProductCatalogTab, ProductMetalValue } from "@/types/product";
 
 const staticProducts: ProductCardProduct[] = [
   {
@@ -231,7 +231,7 @@ const staticProducts: ProductCardProduct[] = [
   }
 ];
 
-const productMetals: Record<string, "18k-yellow-gold" | "18k-white-gold" | "platinum-950"> = {
+const productMetals: Record<string, ProductMetalValue> = {
   "solitaire-ring": "platinum-950",
   "stack-band": "18k-yellow-gold",
   "halo-ring": "18k-white-gold",
@@ -318,6 +318,50 @@ export function searchProducts(query: string): ProductCardProduct[] {
 
 export async function getFeaturedProducts(): Promise<ProductCardProduct[]> {
   return staticProducts;
+}
+
+export async function getHomeProductTabs(): Promise<ProductCatalogTab[]> {
+  const orderedProducts = staticProducts
+    .map((product, index) => ({ product, index }))
+    .sort((a, b) => {
+      const rank = (item: ProductCardProduct) => (item.isBestseller ? 0 : item.isNew ? 1 : 2);
+      return rank(a.product) - rank(b.product) || a.index - b.index;
+    })
+    .map(({ product }) => ({
+      ...product,
+      metal: productMetals[product.slug] ?? "18k-yellow-gold"
+    } satisfies HomeCatalogProduct));
+
+  const tabs: ProductCatalogTab[] = [
+    {
+      id: "all",
+      label: "All Creations",
+      href: siteConfig.routes.shop,
+      total: orderedProducts.length,
+      products: orderedProducts.slice(0, 6)
+    }
+  ];
+
+  for (const category of siteConfig.categoryLinks) {
+    const categoryProducts =
+      category.slug === "high-jewelry"
+        ? orderedProducts.filter((product) => product.isBestseller)
+        : orderedProducts.filter((product) => product.categorySlug === category.slug);
+
+    if (categoryProducts.length === 0) {
+      continue;
+    }
+
+    tabs.push({
+      id: category.slug,
+      label: category.label,
+      href: category.href,
+      total: categoryProducts.length,
+      products: categoryProducts.slice(0, 6)
+    });
+  }
+
+  return tabs;
 }
 
 export async function getCategoryHighlights(): Promise<CategoryHighlight[]> {

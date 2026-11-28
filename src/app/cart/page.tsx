@@ -21,13 +21,13 @@ export default function CartPage() {
       wide
     >
       {cartItems.length === 0 ? (
-        <div className="rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] px-6 py-16 text-center">
+        <div className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] px-6 py-16 text-center">
           <BagIcon className="mx-auto h-8 w-8 text-[#8A8174]" />
           <p className="mt-5 font-serif text-2xl text-[#201E1C]">Your bag is empty.</p>
           <p className="mt-3 font-sans text-xs text-[#7D7364]">Discover creations made for life&apos;s most precious moments.</p>
           <Link
             href={siteConfig.routes.shop}
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
+            className="mt-7 inline-flex items-center gap-2 rounded-none bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
           >
             Explore the collection
             <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -38,7 +38,7 @@ export default function CartPage() {
           <ul className="space-y-6">
             {cartItems.map((item) => (
               <li key={item.productId} className="flex gap-5 border-b border-[#E3DDD2] pb-6">
-                <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-[#EBE5DB]">
+                <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-none bg-[#EBE5DB]">
                   <Image src={item.image} alt={item.name} fill sizes="96px" className="object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col justify-between gap-4">
@@ -61,7 +61,7 @@ export default function CartPage() {
                     </button>
                   </div>
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3 rounded-full border border-[#D8D0C3] px-3 py-1.5">
+                    <div className="flex items-center gap-3 rounded-none border border-[#D8D0C3] px-3 py-1.5">
                       <button
                         type="button"
                         onClick={() => updateCartQuantity(item.productId, item.quantity - 1)}
@@ -89,7 +89,7 @@ export default function CartPage() {
             ))}
           </ul>
 
-          <aside className="h-fit rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] p-6">
+          <aside className="h-fit rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-6">
             <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Summary</h2>
             <div className="mt-6 flex items-center justify-between border-b border-[#E3DDD2] pb-4 font-sans text-sm text-[#4A443C]">
               <span>Subtotal</span>
@@ -100,7 +100,7 @@ export default function CartPage() {
             </p>
             <Link
               href={siteConfig.routes.checkout}
-              className="mt-6 flex items-center justify-center gap-2 rounded-full bg-[#201E1C] px-6 py-4 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
+              className="mt-6 flex items-center justify-center gap-2 rounded-none bg-[#201E1C] px-6 py-4 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
             >
               Continue to checkout
               <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -108,7 +108,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={clearCart}
-              className="mt-3 w-full rounded-full border border-[#D8D0C3] px-6 py-3 font-sans text-[10px] uppercase tracking-[0.16em] text-[#4A443C]"
+              className="mt-3 w-full rounded-none border border-[#D8D0C3] px-6 py-3 font-sans text-[10px] uppercase tracking-[0.16em] text-[#4A443C]"
             >
               Empty bag
             </button>

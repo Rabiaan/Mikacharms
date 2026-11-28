@@ -82,7 +82,7 @@ export default function MfaGate() {
   };
 
   return (
-    <section className="max-w-xl rounded-2xl border border-[#D8D0C3] bg-[#FAF8F5] p-6 sm:p-8">
+    <section className="max-w-xl rounded-none border border-[#D8D0C3] bg-[#FAF8F5] p-6 sm:p-8">
       <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Verify with your authenticator</h2>
       <p className="mt-4 font-sans text-xs leading-relaxed text-[#4A443C]">
         Admin access requires a second factor. Add the secret below to an authenticator app, then enter the current
@@ -90,7 +90,7 @@ export default function MfaGate() {
       </p>
 
       {secret ? (
-        <div className="mt-5 rounded-xl bg-[#E3DDD2] p-4">
+        <div className="mt-5 rounded-none bg-[#E3DDD2] p-4">
           <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#8A8174]">Your secret</p>
           <code className="mt-2 block break-all font-mono text-sm text-[#201E1C]">{secret}</code>
         </div>
@@ -114,7 +114,7 @@ export default function MfaGate() {
               autoComplete="one-time-code"
               value={code}
               onChange={(event) => setCode(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#D8D0C3] bg-white px-4 py-3 font-sans text-sm tracking-[0.3em] outline-hidden focus:border-[#201E1C]"
+              className="mt-2 w-full rounded-none border border-[#D8D0C3] bg-white px-4 py-3 font-sans text-sm tracking-[0.3em] outline-hidden focus:border-[#201E1C]"
             />
           </div>
           {error ? (
@@ -125,7 +125,7 @@ export default function MfaGate() {
           <button
             type="submit"
             disabled={pending || !factorId}
-            className="rounded-full bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] disabled:opacity-60"
+            className="rounded-none bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] disabled:opacity-60"
           >
             {pending ? "Verifying..." : "Verify"}
           </button>

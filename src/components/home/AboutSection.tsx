@@ -43,7 +43,7 @@ export default function AboutSection() {
             <div className="pt-3">
               <Link
                 href={siteConfig.routes.about}
-                className="group inline-flex items-center gap-3 bg-[#242220] hover:bg-[#000000] text-[#FAF8F5] px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 shadow-md hover:shadow-lg focus-visible:outline-hidden transform active:scale-[0.98]"
+                className="group inline-flex items-center gap-3 bg-[#242220] hover:bg-[#000000] text-[#FAF8F5] px-7 py-3.5 rounded-none text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 shadow-md hover:shadow-lg focus-visible:outline-hidden transform active:scale-[0.98]"
               >
                 <span>MORE ABOUT US</span>
                 <span className="text-sm font-light transform group-hover:translate-x-1.5 transition-transform">→</span>
@@ -52,7 +52,7 @@ export default function AboutSection() {
           </div>
 
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-md aspect-[3/4] rounded-t-[140px] sm:rounded-t-[180px] rounded-b-2xl overflow-hidden shadow-xl bg-[#E6DFD4] border border-[#DDD5C7]">
+            <div className="relative w-full max-w-md aspect-[3/4] rounded-none overflow-hidden shadow-xl bg-[#E6DFD4] border border-[#DDD5C7]">
               <Image
                 src="/assets/images/mikucharms_about_models.webp"
                 alt={`${siteConfig.brand.name} fine jewelry campaign models adorned in gold collar choker and hoop earrings`}

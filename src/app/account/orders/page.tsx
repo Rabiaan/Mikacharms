@@ -7,7 +7,7 @@ import { formatMoney } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Orders | MIKUCHARMS" };
+export const metadata: Metadata = { title: `Orders | ${siteConfig.brand.name}` };
 
 export default async function AccountOrdersPage() {
   const { supabase, userId } = await requireUser();
@@ -23,7 +23,7 @@ export default async function AccountOrdersPage() {
       {orders && orders.length > 0 ? (
         <ul className="space-y-4">
           {orders.map((order) => (
-            <li key={order.order_number} className="rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] p-6">
+            <li key={order.order_number} className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <p className="font-qilgabe text-lg text-[#201E1C]">{order.order_number}</p>
@@ -37,11 +37,11 @@ export default async function AccountOrdersPage() {
           ))}
         </ul>
       ) : (
-        <div className="rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] px-6 py-14 text-center">
+        <div className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] px-6 py-14 text-center">
           <p className="font-serif text-2xl text-[#201E1C]">No orders yet.</p>
           <Link
             href={siteConfig.routes.shop}
-            className="mt-6 inline-block rounded-full bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
+            className="mt-6 inline-block rounded-none bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
           >
             Explore the collection
           </Link>

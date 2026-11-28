@@ -94,7 +94,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
 
   return (
     <PageShell eyebrow={text.eyebrow} title={text.title} breadcrumb={text.breadcrumb} description={text.description}>
-      <form onSubmit={onSubmit} className="max-w-xl space-y-5 rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] p-6 sm:p-8">
+      <form onSubmit={onSubmit} className="max-w-xl space-y-5 rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-6 sm:p-8">
         {mode !== "reset" ? (
           <div>
             <label htmlFor="email" className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#8A8174]">
@@ -108,7 +108,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#D8D0C3] bg-white px-4 py-3 font-sans text-sm outline-hidden focus:border-[#201E1C]"
+              className="mt-2 w-full rounded-none border border-[#D8D0C3] bg-white px-4 py-3 font-sans text-sm outline-hidden focus:border-[#201E1C]"
             />
           </div>
         ) : null}
@@ -127,7 +127,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
               autoComplete={mode === "login" ? "current-password" : "new-password"}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#D8D0C3] bg-white px-4 py-3 font-sans text-sm outline-hidden focus:border-[#201E1C]"
+              className="mt-2 w-full rounded-none border border-[#D8D0C3] bg-white px-4 py-3 font-sans text-sm outline-hidden focus:border-[#201E1C]"
             />
           </div>
         ) : null}
@@ -146,7 +146,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
               autoComplete="new-password"
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#D8D0C3] bg-white px-4 py-3 font-sans text-sm outline-hidden focus:border-[#201E1C]"
+              className="mt-2 w-full rounded-none border border-[#D8D0C3] bg-white px-4 py-3 font-sans text-sm outline-hidden focus:border-[#201E1C]"
             />
           </div>
         ) : null}
@@ -165,7 +165,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] disabled:opacity-60"
+          className="rounded-none bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] disabled:opacity-60"
         >
           {pending
             ? "Please wait..."

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Privacy | MIKUCHARMS",
-  description: "How MIKUCHARMS handles personal information."
+  title: `Privacy | ${siteConfig.brand.name}`,
+  description: `How ${siteConfig.brand.name} handles personal information.`
 };
 
 export default function PrivacyPage() {

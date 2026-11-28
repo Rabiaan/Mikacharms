@@ -16,7 +16,7 @@ export default function ProductDetailActions({ product }: { product: ProductCard
     <div className="mt-8 space-y-5">
       <div className="flex items-center gap-4">
         <span className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#8A8174]">Quantity</span>
-        <div className="flex items-center gap-3 rounded-full border border-[#D8D0C3] px-3 py-1.5">
+        <div className="flex items-center gap-3 rounded-none border border-[#D8D0C3] px-3 py-1.5">
           <button
             type="button"
             onClick={() => setQuantity((current) => Math.max(1, current - 1))}
@@ -47,7 +47,7 @@ export default function ProductDetailActions({ product }: { product: ProductCard
           type="button"
           onClick={() => addToCart(product, quantity)}
           disabled={soldOut}
-          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#201E1C] px-7 py-4 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] transition-colors hover:bg-[#000000] disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex flex-1 items-center justify-center gap-2 rounded-none bg-[#201E1C] px-7 py-4 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] transition-colors hover:bg-[#000000] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <BagIcon className="h-4 w-4" />
           {soldOut ? "Sold out" : "Add to bag"}
@@ -57,7 +57,7 @@ export default function ProductDetailActions({ product }: { product: ProductCard
           type="button"
           onClick={() => toggleWishlist(product)}
           aria-pressed={saved}
-          className="flex items-center justify-center gap-2 rounded-full border border-[#201E1C] px-7 py-4 font-sans text-[11px] uppercase tracking-[0.18em] text-[#201E1C] transition-colors hover:bg-[#201E1C] hover:text-[#FAF8F5]"
+          className="flex items-center justify-center gap-2 rounded-none border border-[#201E1C] px-7 py-4 font-sans text-[11px] uppercase tracking-[0.18em] text-[#201E1C] transition-colors hover:bg-[#201E1C] hover:text-[#FAF8F5]"
         >
           {saved ? <HeartFilledIcon className="h-4 w-4 text-red-400" /> : <HeartIcon className="h-4 w-4" />}
           {saved ? "Saved" : "Save"}

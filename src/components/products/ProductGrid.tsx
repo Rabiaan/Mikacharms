@@ -4,7 +4,7 @@ import type { ProductCardProduct } from "@/types/product";
 export default function ProductGrid({ products, emptyMessage }: { products: ProductCardProduct[]; emptyMessage?: string }) {
   if (products.length === 0) {
     return (
-      <p className="rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] px-6 py-14 text-center font-sans text-sm text-[#7D7364]">
+      <p className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] px-6 py-14 text-center font-sans text-sm text-[#7D7364]">
         {emptyMessage ?? "No creations are available in this selection."}
       </p>
     );

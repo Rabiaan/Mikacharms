@@ -41,14 +41,14 @@ export default function SearchOverlay() {
 
   return (
     <div className="fixed inset-0 z-[70] bg-[#201E1C]/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Search creations">
-      <div className="mx-auto mt-24 w-[min(92vw,720px)] rounded-3xl border border-[#D8D0C3] bg-[#FAF8F5] p-6 shadow-2xl sm:p-8">
+      <div className="mx-auto mt-24 w-[min(92vw,720px)] rounded-none border border-[#D8D0C3] bg-[#FAF8F5] p-6 shadow-2xl sm:p-8">
         <div className="flex items-center justify-between gap-4">
           <p className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">Search Creations</p>
           <button
             type="button"
             onClick={() => setSearchOpen(false)}
             aria-label="Close search"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D0C3] text-[#4A443C] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
+            className="flex h-9 w-9 items-center justify-center rounded-none border border-[#D8D0C3] text-[#4A443C] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
@@ -78,7 +78,7 @@ export default function SearchOverlay() {
                 key={category.slug}
                 href={category.href}
                 onClick={() => setSearchOpen(false)}
-                className="rounded-full border border-[#D8D0C3] px-4 py-2 font-sans text-[11px] uppercase tracking-[0.14em] text-[#4A443C] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
+                className="rounded-none border border-[#D8D0C3] px-4 py-2 font-sans text-[11px] uppercase tracking-[0.14em] text-[#4A443C] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
               >
                 {category.label}
               </Link>

@@ -37,7 +37,7 @@ export default function CartDrawer() {
             type="button"
             onClick={() => setCartOpen(false)}
             aria-label="Close shopping bag"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D0C3] text-[#4A443C] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
+            className="flex h-9 w-9 items-center justify-center rounded-none border border-[#D8D0C3] text-[#4A443C] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
@@ -52,7 +52,7 @@ export default function CartDrawer() {
             <Link
               href={siteConfig.routes.shop}
               onClick={() => setCartOpen(false)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
+              className="inline-flex items-center gap-2 rounded-none bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
             >
               Explore the collection
               <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -63,7 +63,7 @@ export default function CartDrawer() {
             <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
               {cartItems.map((item) => (
                 <div key={item.productId} className="flex gap-4 border-b border-[#E3DDD2] pb-5">
-                  <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-[#EBE5DB]">
+                  <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-none bg-[#EBE5DB]">
                     <Image src={item.image} alt={item.name} fill sizes="80px" className="object-cover" />
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-3">
@@ -78,7 +78,7 @@ export default function CartDrawer() {
                       <p className="mt-1 font-sans text-xs text-[#857B6C]">{formatCompactMoney(item.price)}</p>
                     </div>
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 rounded-full border border-[#D8D0C3] px-2 py-1">
+                      <div className="flex items-center gap-2 rounded-none border border-[#D8D0C3] px-2 py-1">
                         <button
                           type="button"
                           onClick={() => updateCartQuantity(item.productId, item.quantity - 1)}
@@ -121,7 +121,7 @@ export default function CartDrawer() {
                 <Link
                   href={siteConfig.routes.checkout}
                   onClick={() => setCartOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-full bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] transition-colors hover:bg-[#000000]"
+                  className="flex items-center justify-center gap-2 rounded-none bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] transition-colors hover:bg-[#000000]"
                 >
                   Checkout
                   <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -129,7 +129,7 @@ export default function CartDrawer() {
                 <Link
                   href={siteConfig.routes.cart}
                   onClick={() => setCartOpen(false)}
-                  className="flex items-center justify-center rounded-full border border-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#201E1C] transition-colors hover:bg-[#201E1C] hover:text-[#FAF8F5]"
+                  className="flex items-center justify-center rounded-none border border-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#201E1C] transition-colors hover:bg-[#201E1C] hover:text-[#FAF8F5]"
                 >
                   View bag
                 </Link>

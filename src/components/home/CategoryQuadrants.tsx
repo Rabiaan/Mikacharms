@@ -88,7 +88,7 @@ export default function CategoryQuadrants({ categories }: { categories: Category
                 src={category.image}
                 alt={category.alt}
                 fill
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
                 className="w-full h-full object-cover object-center filter brightness-[1.01] contrast-[1.02] transform group-hover:scale-105 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-[#201E1C]/60 via-[#201E1C]/15 to-[#201E1C]/70"></div>
@@ -97,7 +97,7 @@ export default function CategoryQuadrants({ categories }: { categories: Category
                 <Link
                   href={category.productHref}
                   aria-label={`View specifications for ${category.productName}`}
-                  className="bg-[#201E1C]/90 hover:bg-[#000000] text-[#F7F5F0] px-4 py-2 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium shadow-md flex items-center gap-1.5 backdrop-blur-sm transition-all"
+                  className="bg-[#201E1C]/90 hover:bg-[#000000] text-[#F7F5F0] px-4 py-2 rounded-none text-[10px] uppercase tracking-[0.2em] font-medium shadow-md flex items-center gap-1.5 backdrop-blur-sm transition-all"
                 >
                   <EyeIcon className="h-3 w-3" />
                   <span>View Specs</span>
@@ -123,7 +123,7 @@ export default function CategoryQuadrants({ categories }: { categories: Category
             <p className="font-serif text-2xl text-[#FAF8F5]">Collections are being prepared.</p>
             <Link
               href={siteConfig.routes.shop}
-              className="mt-6 inline-block rounded-full bg-[#201E1C] px-6 py-3 font-sans text-[10px] uppercase tracking-[0.18em] text-[#FAF8F5]"
+              className="mt-6 inline-block rounded-none bg-[#201E1C] px-6 py-3 font-sans text-[10px] uppercase tracking-[0.18em] text-[#FAF8F5]"
             >
               Browse all creations
             </Link>

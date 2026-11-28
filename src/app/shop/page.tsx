@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import CatalogToolbar from "@/components/products/CatalogToolbar";
 import ProductGrid from "@/components/products/ProductGrid";
 import PageShell from "@/components/site/PageShell";
@@ -11,8 +12,8 @@ import {
 } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Shop | MIKUCHARMS",
-  description: "Explore the complete MIKUCHARMS fine jewelry collection."
+  title: `Shop | ${siteConfig.brand.name}`,
+  description: `Explore the complete ${siteConfig.brand.name} fine jewelry collection.`
 };
 
 interface ShopPageProps {

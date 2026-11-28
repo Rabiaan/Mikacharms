@@ -23,7 +23,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
   }, [dossierOpen]);
 
   return (
-    <article className="group relative bg-[#F9F7F3] rounded-2xl overflow-hidden border border-[#E3DCcf] hover:border-[#BFB29F] shadow-xs hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
+    <article className="group relative bg-[#F9F7F3] rounded-none overflow-hidden border border-[#E3DCcf] hover:border-[#BFB29F] shadow-xs hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
       <Link
         href={`/products/${product.slug}`}
         aria-label={`View ${product.name}`}
@@ -35,7 +35,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
           src={product.image}
           alt={product.name}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
           className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 filter contrast-[1.02]"
         />
         {product.hoverImage ? (
@@ -43,19 +43,19 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
             src={product.hoverImage}
             alt={`${product.name} alternate view`}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
             className="w-full h-full object-cover object-center absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
           />
         ) : null}
 
         <div className="absolute top-3 left-3 flex flex-col gap-1 z-20">
           {product.isNew ? (
-            <span className="bg-[#201E1C] text-[#F7F5F0] text-[9px] font-semibold uppercase tracking-[0.2em] px-2.5 py-1 rounded-sm shadow-xs">
+            <span className="product-tag bg-[#201E1C] text-[#F7F5F0] shadow-xs">
               New
             </span>
           ) : null}
           {product.isBestseller ? (
-            <span className="bg-[#877864] text-[#FDFCF9] text-[9px] font-semibold uppercase tracking-[0.2em] px-2.5 py-1 rounded-sm shadow-xs">
+            <span className="product-tag bg-[#877864] text-[#FDFCF9] shadow-xs">
               Bestseller
             </span>
           ) : null}
@@ -66,7 +66,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
           onClick={() => toggleWishlist(product)}
           aria-label={`${saved ? "Remove" : "Save"} ${product.name} ${saved ? "from" : "to"} wishlist`}
           aria-pressed={saved}
-          className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 z-20 ${
+          className={`absolute top-3 right-3 w-8 h-8 rounded-none flex items-center justify-center transition-all duration-200 z-20 ${
             saved
               ? "bg-[#201E1C] text-red-400 opacity-100"
               : "bg-[#F7F5F0]/80 backdrop-blur-sm text-[#201E1C] hover:bg-[#201E1C] hover:text-[#F7F5F0] opacity-100 md:opacity-0 md:group-hover:opacity-100 md:-translate-y-1 md:group-hover:translate-y-0 focus-visible:opacity-100"
@@ -80,7 +80,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
             type="button"
             onClick={() => setDossierOpen(true)}
             aria-label={`Open dossier for ${product.name}`}
-            className="w-full bg-[#201E1C]/90 hover:bg-[#000000] backdrop-blur-md text-[#F7F5F0] py-2 rounded-xl text-[11px] uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 shadow-lg"
+            className="w-full bg-[#201E1C]/90 hover:bg-[#000000] backdrop-blur-md text-[#F7F5F0] py-2 rounded-none text-[11px] uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 shadow-lg"
           >
             <SparkleIcon className="h-[13px] w-[13px]" />
             <span>Quick Dossier</span>
@@ -118,7 +118,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
             type="button"
             onClick={() => addToCart(product)}
             aria-label={`Add ${product.name} to bag`}
-            className="relative z-20 w-9 h-9 shrink-0 rounded-full flex items-center justify-center transition-all bg-[#201E1C] hover:bg-[#000000] text-[#F7F5F0] opacity-100 md:opacity-0 md:group-hover:opacity-100 md:translate-y-1 md:group-hover:translate-y-0 focus-visible:opacity-100"
+            className="relative z-20 w-9 h-9 shrink-0 rounded-none flex items-center justify-center transition-all bg-[#201E1C] hover:bg-[#000000] text-[#F7F5F0] opacity-100 md:opacity-0 md:group-hover:opacity-100 md:translate-y-1 md:group-hover:translate-y-0 focus-visible:opacity-100"
           >
             <BagIcon className="h-[14px] w-[14px]" />
           </button>
@@ -128,7 +128,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
       {dossierOpen ? (
         <div className="fixed inset-0 z-[85] flex items-center justify-center px-6" role="dialog" aria-modal="true" aria-label={`${product.name} dossier`}>
           <button type="button" aria-label="Close dossier" className="absolute inset-0 bg-[#201E1C]/70 backdrop-blur-sm" onClick={() => setDossierOpen(false)} />
-          <div className="relative w-[min(92vw,480px)] rounded-3xl border border-[#D8D0C3] bg-[#FAF8F5] p-6 shadow-2xl">
+          <div className="relative w-[min(92vw,480px)] rounded-none border border-[#D8D0C3] bg-[#FAF8F5] p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#8A8174]">Quick dossier</p>
@@ -138,7 +138,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
                 type="button"
                 onClick={() => setDossierOpen(false)}
                 aria-label="Close dossier"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D8D0C3] text-[#4A443C] hover:border-[#201E1C]"
+                className="flex h-8 w-8 items-center justify-center rounded-none border border-[#D8D0C3] text-[#4A443C] hover:border-[#201E1C]"
               >
                 <CloseIcon className="h-4 w-4" />
               </button>
@@ -154,7 +154,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
               <Link
                 href={`/products/${product.slug}`}
                 onClick={() => setDossierOpen(false)}
-                className="rounded-full bg-[#201E1C] px-5 py-3 text-center font-sans text-[10px] uppercase tracking-[0.16em] text-[#FAF8F5]"
+                className="rounded-none bg-[#201E1C] px-5 py-3 text-center font-sans text-[10px] uppercase tracking-[0.16em] text-[#FAF8F5]"
               >
                 View creation
               </Link>
@@ -164,7 +164,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
                   addToCart(product);
                   setDossierOpen(false);
                 }}
-                className="rounded-full border border-[#201E1C] px-5 py-3 font-sans text-[10px] uppercase tracking-[0.16em] text-[#201E1C] hover:bg-[#201E1C] hover:text-[#FAF8F5]"
+                className="rounded-none border border-[#201E1C] px-5 py-3 font-sans text-[10px] uppercase tracking-[0.16em] text-[#201E1C] hover:bg-[#201E1C] hover:text-[#FAF8F5]"
               >
                 Add to bag
               </button>

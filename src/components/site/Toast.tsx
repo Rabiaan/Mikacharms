@@ -13,7 +13,7 @@ export default function Toast() {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className="flex items-start justify-between gap-4 rounded-2xl border border-[#D8D0C3] bg-[#FAF8F5] px-4 py-3 font-sans text-xs text-[#4A443C] shadow-xl"
+          className="flex items-start justify-between gap-4 rounded-none border border-[#D8D0C3] bg-[#FAF8F5] px-4 py-3 font-sans text-xs text-[#4A443C] shadow-xl"
         >
           <span className="leading-relaxed">{toast.message}</span>
           <button

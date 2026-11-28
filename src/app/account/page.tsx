@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/auth-guard";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Account | MIKUCHARMS" };
+export const metadata: Metadata = { title: `Account | ${siteConfig.brand.name}` };
 
 export default async function AccountPage() {
   const { supabase, userId } = await requireUser();
@@ -23,7 +23,7 @@ export default async function AccountPage() {
       breadcrumb="Account"
       description="Your profile and order history."
     >
-      <section className="rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] p-6 sm:p-8">
+      <section className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-6 sm:p-8">
         <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Profile</h2>
         <dl className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
@@ -48,10 +48,10 @@ export default async function AccountPage() {
       </section>
 
       <nav className="mt-8 flex flex-wrap gap-3 font-sans text-[10px] uppercase tracking-[0.16em] text-[#201E1C]">
-        <Link href={siteConfig.routes.accountOrders} className="rounded-full border border-[#201E1C] px-5 py-3">
+        <Link href={siteConfig.routes.accountOrders} className="rounded-none border border-[#201E1C] px-5 py-3">
           My orders
         </Link>
-        <Link href={siteConfig.routes.accountAddresses} className="rounded-full border border-[#201E1C] px-5 py-3">
+        <Link href={siteConfig.routes.accountAddresses} className="rounded-none border border-[#201E1C] px-5 py-3">
           Addresses
         </Link>
       </nav>

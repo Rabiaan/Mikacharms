@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import { notFound } from "next/navigation";
 import MfaGate from "@/components/admin/MfaGate";
 import PageShell from "@/components/site/PageShell";
@@ -7,7 +8,7 @@ import { formatMoney } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Admin | MIKUCHARMS" };
+export const metadata: Metadata = { title: `Admin | ${siteConfig.brand.name}` };
 
 export default async function AdminPage() {
   const { supabase } = await requireUser();
@@ -59,7 +60,7 @@ export default async function AdminPage() {
             {orders.length > 0 ? (
               <ul className="mt-5 space-y-3">
                 {orders.map((order) => (
-                  <li key={order.order_number} className="rounded-xl border border-[#E3DDD2] bg-[#FAF8F5] p-4">
+                  <li key={order.order_number} className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-4">
                     <p className="font-qilgabe text-base text-[#201E1C]">{order.order_number}</p>
                     <p className="mt-1 font-sans text-[10px] uppercase tracking-[0.14em] text-[#8A8174]">
                       {order.order_status} · {new Date(order.created_at).toLocaleDateString()}
@@ -69,7 +70,7 @@ export default async function AdminPage() {
                 ))}
               </ul>
             ) : (
-              <p className="mt-5 rounded-xl border border-[#E3DDD2] bg-[#FAF8F5] p-5 font-sans text-xs text-[#7D7364]">
+              <p className="mt-5 rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-5 font-sans text-xs text-[#7D7364]">
                 No orders recorded.
               </p>
             )}
@@ -80,7 +81,7 @@ export default async function AdminPage() {
             {products.length > 0 ? (
               <ul className="mt-5 space-y-3">
                 {products.map((product) => (
-                  <li key={product.slug} className="rounded-xl border border-[#E3DDD2] bg-[#FAF8F5] p-4">
+                  <li key={product.slug} className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-4">
                     <p className="font-qilgabe text-base text-[#201E1C]">{product.name}</p>
                     <p className="mt-1 font-sans text-[10px] uppercase tracking-[0.14em] text-[#8A8174]">
                       {product.is_active ? "Active" : "Hidden"} · {product.stock} in stock
@@ -89,7 +90,7 @@ export default async function AdminPage() {
                 ))}
               </ul>
             ) : (
-              <p className="mt-5 rounded-xl border border-[#E3DDD2] bg-[#FAF8F5] p-5 font-sans text-xs text-[#7D7364]">
+              <p className="mt-5 rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-5 font-sans text-xs text-[#7D7364]">
                 No catalogue products recorded.
               </p>
             )}

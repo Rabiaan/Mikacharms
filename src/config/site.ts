@@ -87,12 +87,12 @@ const tickerWords = {
 
 export const siteConfig = {
   brand: {
-    name: "MIKUCHARMS",
-    displayName: "Mikucharms",
-    title: "MIKUCHARMS | Celestial Haute Joaillerie & Fine Jewelry",
+    name: "MIKACHARMS",
+    displayName: "MIKACHARMS",
+    title: "MIKACHARMS | Celestial Haute Joaillerie & Fine Jewelry",
     description:
       "Discover exquisite jewelry inspired by the beauty of the heavens. Timeless high jewelry crafted for life's most precious moments.",
-    email: "[PLACEHOLDER]@mikucharms.example",
+    email: "[PLACEHOLDER]@mikacharms.example",
     phone: "[PLACEHOLDER]",
     address: "[PLACEHOLDER]"
   },

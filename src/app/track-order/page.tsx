@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import OrderLookupForm from "@/components/orders/OrderLookupForm";
 import PageShell from "@/components/site/PageShell";
 
 export const metadata: Metadata = {
-  title: "Track your order | MIKUCHARMS",
-  description: "Look up the status of a MIKUCHARMS order."
+  title: `Track your order | ${siteConfig.brand.name}`,
+  description: `Look up the status of a ${siteConfig.brand.name} order.`
 };
 
 export default function TrackOrderPage() {

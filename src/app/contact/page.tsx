@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Contact | MIKUCHARMS",
-  description: "Get in touch with MIKUCHARMS."
+  title: `Contact | ${siteConfig.brand.name}`,
+  description: `Get in touch with ${siteConfig.brand.name}.`
 };
 
 export default function ContactPage() {

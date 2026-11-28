@@ -26,7 +26,7 @@ export default function CollectionStory({ product }: { product?: ProductCardProd
             <a
               href="#our-products-section"
               aria-label="Scroll to collection"
-              className="mt-6 flex h-8 w-8 items-center justify-center rounded-full border border-[#D8D0C3] text-[#665D50] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
+              className="mt-6 flex h-8 w-8 items-center justify-center rounded-none border border-[#D8D0C3] text-[#665D50] transition-colors hover:border-[#201E1C] hover:text-[#201E1C]"
             >
               <ArrowDownIcon className="h-[14px] w-[14px]" />
             </a>
@@ -53,7 +53,7 @@ export default function CollectionStory({ product }: { product?: ProductCardProd
               <Link
                 href={siteConfig.routes.shop}
                 aria-label="Explore collection"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#201E1C] text-[#FAF8F5] transition-colors hover:bg-[#B89B7E]"
+                className="flex h-9 w-9 items-center justify-center rounded-none bg-[#201E1C] text-[#FAF8F5] transition-colors hover:bg-[#B89B7E]"
               >
                 <ArrowRightIcon className="h-[14px] w-[14px]" />
               </Link>
@@ -79,7 +79,7 @@ export default function CollectionStory({ product }: { product?: ProductCardProd
               sizes="(max-width: 1024px) 100vw, 33vw"
               className="h-full w-full object-cover"
             />
-            <span className="absolute bottom-[-20px] left-1/2 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border-4 border-[#F7F5F0] bg-[#201E1C] text-[#FAF8F5]">
+            <span className="absolute bottom-[-20px] left-1/2 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-none border-4 border-[#F7F5F0] bg-[#201E1C] text-[#FAF8F5]">
               <BagIcon className="h-4 w-4" />
             </span>
           </Link>

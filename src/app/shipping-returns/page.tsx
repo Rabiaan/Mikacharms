@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Shipping & returns | MIKUCHARMS",
-  description: "MIKUCHARMS shipping and returns information."
+  title: `Shipping & returns | ${siteConfig.brand.name}`,
+  description: `${siteConfig.brand.name} shipping and returns information.`
 };
 
 export default function ShippingReturnsPage() {

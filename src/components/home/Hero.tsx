@@ -34,7 +34,7 @@ export default function Hero() {
           <div className="pt-2">
             <Link
               href={siteConfig.routes.shop}
-              className="group inline-flex items-center gap-3 bg-[#242220] hover:bg-[#000000] text-[#FAF8F5] px-7 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 shadow-md hover:shadow-lg focus-visible:outline-hidden transform active:scale-[0.98]"
+              className="group inline-flex items-center gap-3 bg-[#242220] hover:bg-[#000000] text-[#FAF8F5] px-7 py-3 rounded-none text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 shadow-md hover:shadow-lg focus-visible:outline-hidden transform active:scale-[0.98]"
             >
               <span>DISCOVER</span>
               <span className="text-sm font-light transform group-hover:translate-x-1.5 transition-transform">→</span>

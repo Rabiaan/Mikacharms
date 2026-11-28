@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const product = getProductBySlug(slug);
   return {
-    title: product ? `${product.name} | MIKUCHARMS` : "Creation | MIKUCHARMS",
+    title: product ? `${product.name} | ${siteConfig.brand.name}` : `Creation | ${siteConfig.brand.name}`,
     description: product?.description
   };
 }
@@ -37,7 +37,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <PageShell eyebrow={product.categoryName} title={product.name} breadcrumb={product.name} wide>
       <div className="grid gap-12 lg:grid-cols-2">
-        <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#E3DDD2] bg-[#EBE5DB]">
+        <div className="relative aspect-square w-full overflow-hidden rounded-none border border-[#E3DDD2] bg-[#EBE5DB]">
           <Image
             src={product.image}
             alt={product.name}
@@ -49,14 +49,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <div className="flex flex-col">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col items-start gap-1">
             {product.isNew ? (
-              <span className="rounded-sm bg-[#201E1C] px-2.5 py-1 font-sans text-[9px] font-semibold uppercase tracking-[0.2em] text-[#FAF8F5]">
+              <span className="product-tag bg-[#201E1C] text-[#FAF8F5]">
                 New
               </span>
             ) : null}
             {product.isBestseller ? (
-              <span className="rounded-sm bg-[#877864] px-2.5 py-1 font-sans text-[9px] font-semibold uppercase tracking-[0.2em] text-[#FDFCF9]">
+              <span className="product-tag bg-[#877864] text-[#FDFCF9]">
                 Bestseller
               </span>
             ) : null}

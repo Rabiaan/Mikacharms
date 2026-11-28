@@ -125,7 +125,7 @@ export default function Navbar() {
             >
               <HeartIcon className="h-[17px] w-[17px]" />
               {wishlistCount > 0 ? (
-                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-[#201E1C] text-[#FAF8F5] text-[8px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-[#201E1C] text-[#FAF8F5] text-[8px] font-bold rounded-none flex items-center justify-center">
                   {wishlistCount > 99 ? "99" : wishlistCount}
                 </span>
               ) : null}
@@ -139,7 +139,7 @@ export default function Navbar() {
             >
               <BagIcon className="h-[18px] w-[18px]" />
               {cartCount > 0 ? (
-                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-[#201E1C] text-[#FAF8F5] text-[8px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-[#201E1C] text-[#FAF8F5] text-[8px] font-bold rounded-none flex items-center justify-center">
                   {cartCount > 99 ? "99" : cartCount}
                 </span>
               ) : null}
@@ -152,7 +152,7 @@ export default function Navbar() {
                 aria-expanded={accountOpen}
                 aria-controls="account-menu"
                 aria-label="Account and VIP Salon"
-                className="text-[#FAF8F5] hover:text-white transition-colors p-0.5 rounded-full border border-[#FAF8F5]/80 hover:border-white"
+                className="text-[#FAF8F5] hover:text-white transition-colors p-0.5 rounded-none border border-[#FAF8F5]/80 hover:border-white"
               >
                 <UserIcon className="m-0.5 h-[15px] w-[15px]" />
               </button>
@@ -160,7 +160,7 @@ export default function Navbar() {
               {accountOpen ? (
                 <div
                   id="account-menu"
-                  className="absolute right-0 top-10 w-56 rounded-2xl border border-[#D8D0C3] bg-[#FAF8F5] p-2 font-sans text-xs text-[#4A443C] shadow-2xl"
+                  className="absolute right-0 top-10 w-56 rounded-none border border-[#D8D0C3] bg-[#FAF8F5] p-2 font-sans text-xs text-[#4A443C] shadow-2xl"
                 >
                   {userEmail ? (
                     <p className="truncate border-b border-[#E3DDD2] px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-[#8A8174]">
@@ -175,7 +175,7 @@ export default function Navbar() {
                       key={`${link.href}-${link.label}`}
                       href={link.href}
                       onClick={() => setAccountOpen(false)}
-                      className="block rounded-xl px-3 py-2 transition-colors hover:bg-[#E3DDD2]"
+                      className="block rounded-none px-3 py-2 transition-colors hover:bg-[#E3DDD2]"
                     >
                       {link.label}
                     </Link>
@@ -184,7 +184,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={() => void signOut()}
-                      className="block w-full rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#E3DDD2]"
+                      className="block w-full rounded-none px-3 py-2 text-left transition-colors hover:bg-[#E3DDD2]"
                     >
                       Sign out
                     </button>
@@ -215,7 +215,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-[#FAF8F5] transition-colors hover:border-white hover:bg-white/10"
+              className="flex h-9 w-9 items-center justify-center rounded-none border border-white/30 text-[#FAF8F5] transition-colors hover:border-white hover:bg-white/10"
             >
               <CloseIcon className="h-4 w-4" />
             </button>

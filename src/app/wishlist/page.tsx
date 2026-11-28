@@ -20,13 +20,13 @@ export default function WishlistPage() {
       wide
     >
       {wishlistItems.length === 0 ? (
-        <div className="rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] px-6 py-16 text-center">
+        <div className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] px-6 py-16 text-center">
           <HeartIcon className="mx-auto h-8 w-8 text-[#8A8174]" />
           <p className="mt-5 font-serif text-2xl text-[#201E1C]">Nothing saved yet.</p>
           <p className="mt-3 font-sans text-xs text-[#7D7364]">Use the heart icon on any creation to save it here.</p>
           <Link
             href={siteConfig.routes.shop}
-            className="mt-7 inline-block rounded-full bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
+            className="mt-7 inline-block rounded-none bg-[#201E1C] px-6 py-3 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5]"
           >
             Browse the collection
           </Link>
@@ -34,9 +34,9 @@ export default function WishlistPage() {
       ) : (
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {wishlistItems.map((item) => (
-            <li key={item.productId} className="rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] p-4">
-              <Link href={`/products/${item.slug}`} className="relative block aspect-square overflow-hidden rounded-xl bg-[#EBE5DB]">
-                <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
+            <li key={item.productId} className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-4">
+              <Link href={`/products/${item.slug}`} className="relative block aspect-square overflow-hidden rounded-none bg-[#EBE5DB]">
+                <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw" className="object-cover" />
               </Link>
               <div className="mt-4 flex items-start justify-between gap-3">
                 <div>

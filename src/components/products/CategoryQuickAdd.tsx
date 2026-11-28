@@ -20,7 +20,7 @@ export default function CategoryQuickAdd({
       type="button"
       onClick={() => addToCart(product)}
       aria-label={`Add ${product.name} from ${categoryLabel} to bag`}
-      className="relative z-30 p-1.5 rounded-full bg-[#FAF8F5]/20 hover:bg-[#FAF8F5] text-[#FAF8F5] hover:text-[#201E1C] transition-all"
+      className="relative z-30 p-1.5 rounded-none bg-[#FAF8F5]/20 hover:bg-[#FAF8F5] text-[#FAF8F5] hover:text-[#201E1C] transition-all"
     >
       <BagIcon className="h-[13px] w-[13px]" />
     </button>

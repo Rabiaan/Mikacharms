@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Terms | MIKUCHARMS",
-  description: "Terms of service for MIKUCHARMS."
+  title: `Terms | ${siteConfig.brand.name}`,
+  description: `Terms of service for ${siteConfig.brand.name}.`
 };
 
 export default function TermsPage() {
@@ -12,7 +13,7 @@ export default function TermsPage() {
       eyebrow="The details"
       title="Terms"
       breadcrumb="Terms"
-      description="The terms that apply when you browse and order from MIKUCHARMS."
+      description={`The terms that apply when you browse and order from ${siteConfig.brand.name}.`}
       sections={[
         {
           heading: "Orders",
