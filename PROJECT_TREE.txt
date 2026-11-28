@@ -1,0 +1,99 @@
+MIKACHARMS project tree
+Generated: 2026-11-27
+Excluded: node_modules/ and .next/ contents (generated artifacts)
+
+.
+├── .env.example
+├── .gitignore
+├── .next/ (excluded)
+├── AGENTS.md
+├── AUDIT-REPORT.md
+├── eslint.config.mjs
+├── font/
+│   └── Qilgabe.otf
+├── next-env.d.ts
+├── next.config.mjs
+├── node_modules/ (excluded)
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── PROJECT-STATUS.md
+├── public/
+│   └── assets/
+│       └── images/
+│           ├── mikacharms_about_models.jpg
+│           ├── mikacharms_bracelet_stone_pedestal.jpg
+│           ├── mikacharms_earrings_stone_pedestal.jpg
+│           ├── mikacharms_hero_hand.png
+│           ├── mikacharms_hero_hand_full.jpg
+│           ├── mikacharms_necklace_stone_pedestal.jpg
+│           └── mikacharms_rings_stone_pedestal.jpg
+├── README.md
+├── scripts/
+│   ├── check-secrets.ts
+│   └── seed.ts
+├── src/
+│   ├── app/
+│   │   ├── actions/
+│   │   │   ├── checkout.ts
+│   │   │   └── order-lookup.ts
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── HomeAnimations.tsx
+│   │   ├── home/
+│   │   │   ├── AboutSection.tsx
+│   │   │   ├── CategoryQuadrants.tsx
+│   │   │   ├── CollectionStory.tsx
+│   │   │   ├── Hero.tsx
+│   │   │   ├── ProductCatalog.tsx
+│   │   │   └── Ticker.tsx
+│   │   ├── products/
+│   │   │   ├── CatalogToolbar.tsx
+│   │   │   ├── CategoryQuickAdd.tsx
+│   │   │   ├── CollectionQuantity.tsx
+│   │   │   └── ProductCard.tsx
+│   │   └── site/
+│   │       ├── Breadcrumbs.tsx
+│   │       ├── CartDrawer.tsx
+│   │       ├── Footer.tsx
+│   │       ├── icons.tsx
+│   │       ├── Navbar.tsx
+│   │       ├── SearchOverlay.tsx
+│   │       ├── Skeletons.tsx
+│   │       ├── StoreProvider.tsx
+│   │       └── Toast.tsx
+│   ├── config/
+│   │   └── site.ts
+│   ├── lib/
+│   │   ├── env/
+│   │   │   ├── public.ts
+│   │   │   └── server.ts
+│   │   ├── env.ts
+│   │   ├── products.ts
+│   │   ├── security/
+│   │   │   ├── cookie-names.ts
+│   │   │   ├── headers.ts
+│   │   │   ├── rate-limit.ts
+│   │   │   ├── request.ts
+│   │   │   └── session.ts
+│   │   ├── supabase/
+│   │   │   ├── admin.ts
+│   │   │   ├── client.ts
+│   │   │   └── server.ts
+│   │   └── utils.ts
+│   ├── middleware.ts
+│   └── types/
+│       ├── database.ts
+│       ├── product.ts
+│       └── store.ts
+├── supabase/
+│   └── migrations/
+│       ├── 20261126000000_core_schema.sql
+│       ├── 20261126000100_rls.sql
+│       ├── 20261126000200_functions.sql
+│       └── 20261127000000_phase0_security.sql
+├── tsconfig.json
+├── tsconfig.tsbuildinfo
+└── wordpress-headless-plan.txt
