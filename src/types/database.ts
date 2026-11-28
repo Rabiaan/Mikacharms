@@ -557,12 +557,12 @@ export type Database = {
       };
       place_order: {
         Args: {
-          p_user_id?: string | null;
-          p_session_id_hash?: string | null;
           p_idempotency_key: string;
           p_email: string;
-          p_phone?: string | null;
           p_shipping_address: ShippingAddress;
+          p_user_id?: string | null;
+          p_session_id_hash?: string | null;
+          p_phone?: string | null;
           p_shipping_method?: string | null;
           p_payment_method?: PaymentMethod;
           p_coupon_code?: string | null;

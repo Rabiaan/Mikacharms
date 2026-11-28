@@ -7,7 +7,7 @@ import { formatMoney } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Admin | MIKACHARMS" };
+export const metadata: Metadata = { title: "Admin | MIKUCHARMS" };
 
 export default async function AdminPage() {
   const { supabase } = await requireUser();
@@ -55,7 +55,7 @@ export default async function AdminPage() {
       ) : (
         <div className="grid gap-10 lg:grid-cols-2">
           <section>
-            <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">Recent orders</h2>
+            <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Recent orders</h2>
             {orders.length > 0 ? (
               <ul className="mt-5 space-y-3">
                 {orders.map((order) => (
@@ -76,7 +76,7 @@ export default async function AdminPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">Catalogue</h2>
+            <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Catalogue</h2>
             {products.length > 0 ? (
               <ul className="mt-5 space-y-3">
                 {products.map((product) => (

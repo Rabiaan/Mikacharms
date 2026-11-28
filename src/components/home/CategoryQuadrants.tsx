@@ -32,7 +32,7 @@ function StarLetter({ letter, index }: { letter: string; index: number }) {
 function CategoriesWordmark() {
   const letters = ["O", "U", "R", "C", "A", "T", "E", "G", "O", "R", "I", "E", "S"];
   return (
-    <h2 className="font-serif text-[12vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6vw] tracking-[0.06em] text-white leading-none uppercase select-none flex items-center justify-center flex-wrap">
+    <h2 className="font-serif text-section tracking-[0.06em] text-white leading-none uppercase select-none flex items-center justify-center flex-wrap">
       {letters.map((letter, index) => (
         <span key={`${letter}-${index}`}>
           <StarLetter letter={letter} index={index} />

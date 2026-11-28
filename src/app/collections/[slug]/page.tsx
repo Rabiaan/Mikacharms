@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
   const { slug } = await params;
   const category = siteConfig.categoryLinks.find((item) => item.slug === slug);
   return {
-    title: category ? `${category.label} | MIKACHARMS` : "Collection | MIKACHARMS",
-    description: category ? `Explore MIKACHARMS ${category.label.toLowerCase()} creations.` : undefined
+    title: category ? `${category.label} | MIKUCHARMS` : "Collection | MIKUCHARMS",
+    description: category ? `Explore MIKUCHARMS ${category.label.toLowerCase()} creations.` : undefined
   };
 }
 

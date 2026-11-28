@@ -100,7 +100,7 @@ export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
 
       {result?.ok ? (
         <section className="mb-8 rounded-2xl border border-[#D8D0C3] bg-[#FAF8F5] p-6">
-          <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">Order received</h2>
+          <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Order received</h2>
           <p className="mt-3 font-sans text-sm text-[#4A443C]">
             {result.orderNumber ? `Order number: ${result.orderNumber}` : "Your order has been recorded."}
           </p>
@@ -121,7 +121,7 @@ export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
 
       <form onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-5 rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] p-6 sm:p-8">
-          <h2 className="font-serif text-xl uppercase tracking-[0.08em] text-[#201E1C]">Contact</h2>
+          <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Contact</h2>
           <div>
             <label htmlFor="email" className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#8A8174]">
               Email
@@ -152,7 +152,7 @@ export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
             />
           </div>
 
-          <h2 className="border-t border-[#E3DDD2] pt-6 font-serif text-xl uppercase tracking-[0.08em] text-[#201E1C]">
+          <h2 className="border-t border-[#E3DDD2] pt-6 font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">
             Shipping address
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -243,7 +243,7 @@ export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
         </div>
 
         <div className="space-y-5 rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] p-6 sm:p-8">
-          <h2 className="font-serif text-xl uppercase tracking-[0.08em] text-[#201E1C]">Order details</h2>
+          <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Order details</h2>
           <div>
             <label htmlFor="coupon" className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#8A8174]">
               Coupon code <span className="normal-case tracking-normal text-[#9E9587]">(optional)</span>

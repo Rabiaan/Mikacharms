@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Materials & care | MIKACHARMS",
-  description: "How to care for MIKACHARMS gold and platinum jewelry."
+  title: "Materials & care | MIKUCHARMS",
+  description: "How to care for MIKUCHARMS gold and platinum jewelry."
 };
 
 export default function MaterialsCarePage() {

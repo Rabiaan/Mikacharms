@@ -11,7 +11,7 @@ export default function Hero() {
       <div className="relative z-10 text-center max-w-7xl mx-auto w-full pt-0 -translate-y-2 sm:-translate-y-5">
         <div id="hero-wordmark" className="relative inline-block">
           <div className="absolute left-0 right-0 top-0 h-px bg-[#FAF8F5]/50"></div>
-          <h1 className="text-[9vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] leading-none font-serif font-light text-[#FAF8F5] select-none tracking-[0.2em] sm:tracking-[0.22em] flex items-center justify-center whitespace-nowrap py-2 sm:py-3">
+          <h1 className="text-hero leading-none font-serif font-medium text-[#FAF8F5] select-none tracking-[0.2em] sm:tracking-[0.22em] flex items-center justify-center whitespace-nowrap py-2 sm:py-3">
             <BrandWordmark starSize={14} secondStarSize={12} />
           </h1>
           <div className="absolute left-0 right-0 bottom-0 h-px bg-[#FAF8F5]/50"></div>
@@ -21,9 +21,9 @@ export default function Hero() {
       <div className="relative md:static z-10 max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center my-auto py-2 sm:py-4">
         <div id="hero-copy-left" className="md:col-span-4 order-2 md:order-1 flex flex-col items-start space-y-5 text-left pr-0 lg:pr-6 -translate-y-6 sm:-translate-y-10">
           <div className="space-y-1">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-[#FAF8F5] tracking-wide font-normal uppercase leading-tight">
+            <h2 className="text-title font-serif text-[#FAF8F5] tracking-tight font-medium uppercase leading-tight">
               COLLECTION <br />
-              <span className="font-serif font-light text-[#FAF8F5]">2025</span>
+              <span className="font-serif font-medium text-[#FAF8F5]">2025</span>
             </h2>
           </div>
 
@@ -46,7 +46,7 @@ export default function Hero() {
           <div id="hero-image-inner" className="relative w-72 sm:w-80 md:w-auto md:h-full aspect-[3/4] flex items-center justify-center [perspective:1000px]">
             <div id="hero-image-tilt" className="relative w-full h-full flex items-center justify-center [transform-style:preserve-3d]">
               <Image
-                src="/assets/images/mikacharms_hero_hand.png"
+                src="/assets/images/mikucharms_hero_hand.png"
                 alt={`${siteConfig.brand.name} fine jewelry hand adorned with an emerald cut cocktail ring and gold solitaire ring`}
                 fill
                 priority
@@ -59,7 +59,7 @@ export default function Hero() {
 
         <div id="hero-copy-right" className="md:col-span-4 md:col-start-9 order-3 flex flex-col justify-between items-start md:items-end h-full space-y-8 sm:space-y-12 text-left md:text-right pl-0 lg:pl-6">
           <div className="space-y-1">
-            <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl font-serif text-[#FAF8F5] uppercase tracking-normal leading-snug">
+            <h3 className="text-heading font-serif text-[#FAF8F5] uppercase tracking-tight leading-snug">
               <span className="block whitespace-nowrap">A CELESTIAL TOUCH</span>
               <span className="block whitespace-nowrap">FOR TIMELESS MOMENTS</span>
             </h3>

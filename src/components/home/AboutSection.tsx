@@ -9,7 +9,7 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start mb-8 sm:mb-12">
           <div className="lg:col-span-6">
-            <h2 className="text-[14vw] sm:text-[10vw] md:text-[8vw] lg:text-[6.5vw] font-serif text-[#E4DCD0] tracking-tight uppercase select-none leading-[0.88] flex flex-col">
+            <h2 className="text-section font-serif text-[#E4DCD0] tracking-tight uppercase select-none leading-[0.88] flex flex-col">
               <span className="flex items-center">
                 <span>AB</span>
                 <span className="relative inline-flex items-center justify-center">
@@ -54,7 +54,7 @@ export default function AboutSection() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-md aspect-[3/4] rounded-t-[140px] sm:rounded-t-[180px] rounded-b-2xl overflow-hidden shadow-xl bg-[#E6DFD4] border border-[#DDD5C7]">
               <Image
-                src="/assets/images/mikacharms_about_models.webp"
+                src="/assets/images/mikucharms_about_models.webp"
                 alt={`${siteConfig.brand.name} fine jewelry campaign models adorned in gold collar choker and hoop earrings`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"

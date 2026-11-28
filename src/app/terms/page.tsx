@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Terms | MIKACHARMS",
-  description: "Terms of service for MIKACHARMS."
+  title: "Terms | MIKUCHARMS",
+  description: "Terms of service for MIKUCHARMS."
 };
 
 export default function TermsPage() {
@@ -12,7 +12,7 @@ export default function TermsPage() {
       eyebrow="The details"
       title="Terms"
       breadcrumb="Terms"
-      description="The terms that apply when you browse and order from MIKACHARMS."
+      description="The terms that apply when you browse and order from MIKUCHARMS."
       sections={[
         {
           heading: "Orders",

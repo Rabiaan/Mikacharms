@@ -93,7 +93,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
           <div className="flex items-center justify-between text-[11px] text-[#7A7163] uppercase tracking-wider">
             <span>{product.categoryName}</span>
           </div>
-          <h3 className="font-qilgabe text-base text-[#1E1B18] group-hover:text-[#635746] transition-colors leading-snug line-clamp-1">
+          <h3 className="font-qilgabe text-heading text-[#1E1B18] group-hover:text-[#635746] transition-colors leading-snug line-clamp-1">
             {product.name}
           </h3>
           <p className="text-[11px] text-[#857B6C] font-sans font-light tracking-[0.08em] line-clamp-1">
@@ -132,7 +132,7 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#8A8174]">Quick dossier</p>
-                <h3 className="mt-2 font-qilgabe text-xl text-[#201E1C]">{product.name}</h3>
+                <h3 className="mt-2 font-qilgabe text-heading text-[#201E1C]">{product.name}</h3>
               </div>
               <button
                 type="button"

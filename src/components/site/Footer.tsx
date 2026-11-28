@@ -49,7 +49,7 @@ export default function Footer() {
         <div className="py-2 sm:py-6 text-center">
           <div className="relative inline-block w-full">
             <div className="absolute left-0 right-0 top-0 h-px bg-[#FAF8F5]/50"></div>
-            <h2 className="text-[14.5vw] sm:text-[12.5vw] md:text-[11.5vw] lg:text-[10.5vw] leading-none font-serif font-light text-[#FAF8F5] select-none tracking-[0.03em] flex items-center justify-center whitespace-nowrap py-2 sm:py-3">
+            <h2 className="text-wordmark leading-none font-serif font-medium text-[#FAF8F5] select-none tracking-[0.03em] flex items-center justify-center whitespace-nowrap py-2 sm:py-3">
               <BrandWordmark starSize={20} secondStarSize={16} />
             </h2>
             <div className="absolute left-0 right-0 bottom-0 h-px bg-[#FAF8F5]/50"></div>

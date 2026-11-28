@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Frequently asked questions | MIKACHARMS",
-  description: "Answers to common MIKACHARMS questions."
+  title: "Frequently asked questions | MIKUCHARMS",
+  description: "Answers to common MIKUCHARMS questions."
 };
 
 export default function FaqPage() {

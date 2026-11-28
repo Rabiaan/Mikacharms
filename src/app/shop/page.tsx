@@ -11,8 +11,8 @@ import {
 } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Shop | MIKACHARMS",
-  description: "Explore the complete MIKACHARMS fine jewelry collection."
+  title: "Shop | MIKUCHARMS",
+  description: "Explore the complete MIKUCHARMS fine jewelry collection."
 };
 
 interface ShopPageProps {

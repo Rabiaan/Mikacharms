@@ -1,4 +1,4 @@
-# MIKACHARMS - Headless Store Project
+# MIKUCHARMS - Headless Store Project
 
 ## Current Status: Phase 4 - Connecting Frontend to Backend
 
@@ -8,7 +8,7 @@
 
 A luxury jewelry e-commerce store with:
 - **Frontend**: Vanilla HTML/CSS site (this folder: `vanilla-site/`)
-- **Backend**: WordPress + WooCommerce at `http://localhost/mikacharms/`
+- **Backend**: WordPress + WooCommerce at `http://localhost/mikucharms/`
 - **API**: GraphQL via WPGraphQL + WooGraphQL plugins
 - **Checkout**: Redirect to WordPress checkout page
 
@@ -16,7 +16,7 @@ A luxury jewelry e-commerce store with:
 
 ## What's Been Done (Phases 1-3)
 
-1. WordPress installed locally at `http://localhost/mikacharms/`
+1. WordPress installed locally at `http://localhost/mikucharms/`
 2. WooCommerce set up with store details, currency, tax, shipping
 3. Products created in WooCommerce (categories: Rings, Earrings, Necklaces, Bracelets)
 4. WooCommerce REST API keys generated (stored in `wordpress-headless-plan.txt`)
@@ -34,10 +34,10 @@ A luxury jewelry e-commerce store with:
 
 ### Step 1: Enable CORS on WordPress
 - Add CORS headers to `functions.php` so the frontend can call the GraphQL API
-- The frontend runs on a different origin than `http://localhost/mikacharms/`
+- The frontend runs on a different origin than `http://localhost/mikucharms/`
 
 ### Step 2: Verify GraphQL Works
-- Open `http://localhost/mikacharms/graphql` - should show GraphiQL IDE
+- Open `http://localhost/mikucharms/graphql` - should show GraphiQL IDE
 - Test query: `{ products { nodes { name, price } } }`
 
 ### Step 3: Create JavaScript Files
@@ -61,7 +61,7 @@ vanilla-site/js/
 
 ### Step 6: Checkout
 - "Add to Bag" uses Store API: `POST /wp-json/wc/store/v1/cart/add-item`
-- "Proceed to Checkout" redirects to `http://localhost/mikacharms/checkout/`
+- "Proceed to Checkout" redirects to `http://localhost/mikucharms/checkout/`
 
 ---
 
@@ -79,17 +79,17 @@ vanilla-site/js/
 
 ## Key URLs
 
-- WordPress Admin: `http://localhost/mikacharms/wp-admin/`
-- GraphQL Endpoint: `http://localhost/mikacharms/graphql`
-- REST API: `http://localhost/mikacharms/wp-json/wc/v3/`
-- Store API (cart): `http://localhost/mikacharms/wp-json/wc/store/v1/`
-- Checkout Page: `http://localhost/mikacharms/checkout/`
+- WordPress Admin: `http://localhost/mikucharms/wp-admin/`
+- GraphQL Endpoint: `http://localhost/mikucharms/graphql`
+- REST API: `http://localhost/mikucharms/wp-json/wc/v3/`
+- Store API (cart): `http://localhost/mikucharms/wp-json/wc/store/v1/`
+- Checkout Page: `http://localhost/mikucharms/checkout/`
 
 ---
 
 ## Design Notes
 
-- Brand name: **MIKACHARMS**
+- Brand name: **MIKUCHARMS**
 - Color palette: Warm stone tones (#C8BDB0, #F7F5F0, #201E1C, #FAF8F5)
 - Typography: Bodoni Moda, Cinzel, Cormorant Garamond (serif), Plus Jakarta Sans (sans)
 - Product images in the existing HTML use Unsplash placeholders - will be replaced by WooCommerce product images

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AuthForm from "@/components/auth/AuthForm";
 
-export const metadata: Metadata = { title: "Create account | MIKACHARMS" };
+export const metadata: Metadata = { title: "Create account | MIKUCHARMS" };
 
 export default function SignupPage() {
   return <AuthForm mode="signup" />;

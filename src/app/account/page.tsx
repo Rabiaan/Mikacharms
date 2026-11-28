@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/auth-guard";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Account | MIKACHARMS" };
+export const metadata: Metadata = { title: "Account | MIKUCHARMS" };
 
 export default async function AccountPage() {
   const { supabase, userId } = await requireUser();
@@ -24,7 +24,7 @@ export default async function AccountPage() {
       description="Your profile and order history."
     >
       <section className="rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] p-6 sm:p-8">
-        <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">Profile</h2>
+        <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Profile</h2>
         <dl className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
             <dt className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#8A8174]">Name</dt>

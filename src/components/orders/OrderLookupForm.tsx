@@ -79,7 +79,7 @@ export default function OrderLookupForm() {
 
       {result?.ok && result.order ? (
         <section className="mt-10 max-w-3xl rounded-2xl border border-[#D8D0C3] bg-[#FAF8F5] p-6 sm:p-8">
-          <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">{result.order.orderNumber}</h2>
+          <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">{result.order.orderNumber}</h2>
           <dl className="mt-6 grid grid-cols-2 gap-4 border-b border-[#E3DDD2] pb-6 font-sans text-xs text-[#665D50] sm:grid-cols-4">
             <div>
               <dt className="uppercase tracking-[0.14em] text-[#8A8174]">Status</dt>

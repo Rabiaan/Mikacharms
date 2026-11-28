@@ -31,7 +31,7 @@ export default function CartDrawer() {
         <div className="flex items-center justify-between border-b border-[#DDD5C7] px-6 py-5">
           <div className="flex items-center gap-3">
             <BagIcon className="h-5 w-5 text-[#201E1C]" />
-            <h2 className="font-serif text-xl uppercase tracking-[0.12em] text-[#201E1C]">Your Bag</h2>
+            <h2 className="font-serif text-title uppercase tracking-[0.12em] text-[#201E1C]">Your Bag</h2>
           </div>
           <button
             type="button"

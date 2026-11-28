@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Our story | MIKACHARMS",
-  description: "The story behind MIKACHARMS fine jewelry."
+  title: "Our story | MIKUCHARMS",
+  description: "The story behind MIKUCHARMS fine jewelry."
 };
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
         {
           heading: "A house built on detail",
           paragraphs: [
-            "MIKACHARMS is a jewelry house focused on quiet, considered design. Each piece begins with a sketch and ends with a hand-finished setting, so the details reward a closer look.",
+            "MIKUCHARMS is a jewelry house focused on quiet, considered design. Each piece begins with a sketch and ends with a hand-finished setting, so the details reward a closer look.",
             "We work in small collections rather than endless catalogues. That lets us give each design the time it needs, from stone selection to the final polish."
           ]
         },

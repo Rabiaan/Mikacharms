@@ -10,20 +10,20 @@ declare
   policy_record record;
 begin
   for policy_record in
-    select schemaname, relname, polname
+    select schemaname, tablename, policyname
     from pg_policies
     where schemaname = 'public'
-      and relname in (
+      and tablename in (
         'profiles', 'categories', 'products', 'product_variants', 'carts', 'cart_items',
         'orders', 'order_items', 'coupons', 'coupon_redemptions', 'shipping_zones',
         'shipping_rates', 'store_settings', 'order_events'
       )
   loop
-    execute format('drop policy if exists %I on %I.%I', policy_record.polname, policy_record.schemaname, policy_record.relname);
+    execute format('drop policy if exists %I on %I.%I', policy_record.policyname, policy_record.schemaname, policy_record.tablename);
   end loop;
 end $$;
 
-drop function if exists public.place_order(uuid, text, text, text, jsonb, text, public.payment_method, text, text);
+drop function if exists public.place_order(text, jsonb, uuid, text, text, text, public.payment_method, text, text);
 drop function if exists public.get_order_by_number(text, text);
 drop function if exists public.restore_stock(uuid, public.order_status);
 drop function if exists public.validate_coupon(text, numeric);
@@ -42,8 +42,8 @@ alter type public.payment_method_v2 rename to payment_method;
 alter table public.orders alter column payment_method set default 'cod';
 
 alter table public.store_settings drop column if exists stripe_enabled;
-alter table public.store_settings alter column store_name set default 'MIKACHARMS';
-update public.store_settings set store_name = 'MIKACHARMS' where store_name = 'MIKU';
+alter table public.store_settings alter column store_name set default 'MIKUCHARMS';
+update public.store_settings set store_name = 'MIKUCHARMS' where store_name = 'MIKU';
 
 alter table public.orders add column if not exists lookup_token_hash text;
 alter table public.orders add column if not exists lookup_token_expires_at timestamptz;
@@ -51,7 +51,7 @@ alter table public.orders add column if not exists idempotency_key uuid;
 
 update public.orders
 set
-  lookup_token_hash = encode(digest(encode(gen_random_bytes(32), 'hex'), 'sha256'), 'hex'),
+  lookup_token_hash = encode(extensions.digest(encode(extensions.gen_random_bytes(32), 'hex'), 'sha256'), 'hex'),
   lookup_token_expires_at = now() + interval '30 days'
 where lookup_token_hash is null;
 
@@ -152,16 +152,16 @@ language sql
 security definer
 set search_path = public
 as $$
-  select encode(gen_random_bytes(32), 'hex');
+  select encode(extensions.gen_random_bytes(32), 'hex');
 $$;
 
 create or replace function public.place_order(
-  p_user_id uuid default null,
-  p_session_id_hash text default null,
   p_idempotency_key uuid,
   p_email text,
-  p_phone text default null,
   p_shipping_address jsonb,
+  p_user_id uuid default null,
+  p_session_id_hash text default null,
+  p_phone text default null,
   p_shipping_method text default null,
   p_payment_method public.payment_method default 'cod',
   p_coupon_code text default null,
@@ -386,7 +386,7 @@ begin
   v_total := round(greatest(v_subtotal + v_shipping_fee - v_discount, 0), 2);
   v_order_number := public.generate_order_number();
   v_lookup_token := public.generate_order_lookup_token();
-  v_lookup_token_hash := encode(digest(v_lookup_token, 'sha256'), 'hex');
+  v_lookup_token_hash := encode(extensions.digest(v_lookup_token, 'sha256'), 'hex');
   v_lookup_token_expires_at := now() + interval '30 days';
 
   insert into public.orders (
@@ -821,7 +821,7 @@ begin
     ) as items
   from public.orders o
   where upper(o.order_number) = upper(trim(p_order_number))
-    and o.lookup_token_hash = encode(digest(trim(p_lookup_token), 'sha256'), 'hex')
+    and o.lookup_token_hash = encode(extensions.digest(trim(p_lookup_token), 'sha256'), 'hex')
     and o.lookup_token_expires_at > now();
 end;
 $$;
@@ -972,8 +972,8 @@ grant execute on function public.generate_order_number() to service_role;
 
 revoke all on function public.generate_order_lookup_token() from public;
 
-revoke all on function public.place_order(uuid, text, text, uuid, text, text, jsonb, text, public.payment_method, text, text) from public;
-grant execute on function public.place_order(uuid, text, text, uuid, text, text, jsonb, text, public.payment_method, text, text) to service_role;
+revoke all on function public.place_order(uuid, text, jsonb, uuid, text, text, text, public.payment_method, text, text) from public;
+grant execute on function public.place_order(uuid, text, jsonb, uuid, text, text, text, public.payment_method, text, text) to service_role;
 
 revoke all on function public.validate_coupon(text, numeric) from public;
 grant execute on function public.validate_coupon(text, numeric) to service_role;

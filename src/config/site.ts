@@ -46,35 +46,35 @@ const categoryLinks: CategoryLink[] = [
     label: "Rings",
     slug: "rings",
     href: "/collections/rings",
-    image: "/assets/images/mikacharms_rings_stone_pedestal.webp",
+    image: "/assets/images/mikucharms_rings_stone_pedestal.webp",
     alt: "Solitaire diamond gold ring balanced on stacked white stones"
   },
   {
     label: "Earrings",
     slug: "earrings",
     href: "/collections/earrings",
-    image: "/assets/images/mikacharms_earrings_stone_pedestal.webp",
+    image: "/assets/images/mikucharms_earrings_stone_pedestal.webp",
     alt: "Twisted gold hoop earrings resting on smooth stacked white stones"
   },
   {
     label: "Necklaces",
     slug: "necklaces",
     href: "/collections/necklaces",
-    image: "/assets/images/mikacharms_necklace_stone_pedestal.webp",
+    image: "/assets/images/mikucharms_necklace_stone_pedestal.webp",
     alt: "Graduated diamond necklace draped over a smooth white stone"
   },
   {
     label: "Bracelets",
     slug: "bracelets",
     href: "/collections/bracelets",
-    image: "/assets/images/mikacharms_bracelet_stone_pedestal.webp",
+    image: "/assets/images/mikucharms_bracelet_stone_pedestal.webp",
     alt: "Slender gold diamond pave bangle on stacked white river stones"
   },
   {
     label: "High Jewelry",
     slug: "high-jewelry",
     href: "/collections/high-jewelry",
-    image: "/assets/images/mikacharms_hero_hand.png",
+    image: "/assets/images/mikucharms_hero_hand.png",
     alt: "Hand adorned with high jewelry rings"
   }
 ];
@@ -87,12 +87,12 @@ const tickerWords = {
 
 export const siteConfig = {
   brand: {
-    name: "MIKACHARMS",
-    displayName: "Mikacharms",
-    title: "MIKACHARMS | Celestial Haute Joaillerie & Fine Jewelry",
+    name: "MIKUCHARMS",
+    displayName: "Mikucharms",
+    title: "MIKUCHARMS | Celestial Haute Joaillerie & Fine Jewelry",
     description:
       "Discover exquisite jewelry inspired by the beauty of the heavens. Timeless high jewelry crafted for life's most precious moments.",
-    email: "[PLACEHOLDER]@mikacharms.example",
+    email: "[PLACEHOLDER]@mikucharms.example",
     phone: "[PLACEHOLDER]",
     address: "[PLACEHOLDER]"
   },

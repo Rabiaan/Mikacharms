@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Contact | MIKACHARMS",
-  description: "Get in touch with MIKACHARMS."
+  title: "Contact | MIKUCHARMS",
+  description: "Get in touch with MIKUCHARMS."
 };
 
 export default function ContactPage() {

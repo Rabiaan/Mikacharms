@@ -14,11 +14,11 @@ end;
 $$;
 
 create or replace function public.place_order(
+  p_email text,
+  p_shipping_address jsonb,
   p_user_id uuid default null,
   p_session_id text default null,
-  p_email text,
   p_phone text default null,
-  p_shipping_address jsonb,
   p_shipping_method text default null,
   p_payment_method public.payment_method default 'cod',
   p_coupon_code text default null,
@@ -515,7 +515,7 @@ $$;
 
 revoke execute on function public.restore_stock(uuid, public.order_status) from public;
 grant execute on function public.restore_stock(uuid, public.order_status) to service_role;
-grant execute on function public.place_order(uuid, text, text, text, jsonb, text, public.payment_method, text, text) to anon, authenticated, service_role;
+grant execute on function public.place_order(text, jsonb, uuid, text, text, text, public.payment_method, text, text) to anon, authenticated, service_role;
 grant execute on function public.validate_coupon(text, numeric) to anon, authenticated, service_role;
 grant execute on function public.merge_guest_cart(text) to authenticated, service_role;
 grant execute on function public.get_order_by_number(text, text) to anon, authenticated, service_role;

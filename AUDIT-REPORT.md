@@ -1,7 +1,7 @@
-# MIKACHARMS — Full Combined Audit Report
+# MIKUCHARMS — Full Combined Audit Report
 
 - **Audit date:** 2026-11-27
-- **Target:** `D:\Web-Projects\Mikacharms\vanilla-site-backup`
+- **Target:** `D:\Web-Projects\Mikucharms\vanilla-site-backup`
 - **Source state:** No Git repository; working tree reviewed as-is. Generated `.next/` and `tsconfig.tsbuildinfo` were present, and `npm run build` regenerated `.next/` during verification.
 - **Scope:** Security/backend, SEO/GEO, UI/accessibility, code quality/maintainability, configuration, build health.
 - **Method:** Read-only source inspection plus local trusted checks (`npm run lint`, `npm run typecheck`, `npm run build`). No live site, database, Supabase project settings, deployed headers, WAF, GSC/GA4/CrUX/Lighthouse, or external API was probed.
@@ -255,7 +255,7 @@ Severity key: **Critical** = live compromise or takeover; **High** = explicit co
 #### SEO-08 — Brand/heading/citability weakness
 - **Severity:** Medium
 - **Confidence:** High
-- **Evidence:** Sole H1 is letter-spaced brand wordmark (`public/homepage.html:129-146`); decorative headings at `:157`, `:315-325`, `:385-423`, `:1144-1161`; “COLLECTION 2025” at `:157` is stale. Brand conflict: `MIKACHARMS` (`src/app/layout.tsx:14`), `MIKU` (`index.html:6`, `scripts/seed.ts:339`), `Celestique` in alts and notes. Unsupported claims at `:331`, `:342`, `:346`, `:428`, `:631`.
+- **Evidence:** Sole H1 is letter-spaced brand wordmark (`public/homepage.html:129-146`); decorative headings at `:157`, `:315-325`, `:385-423`, `:1144-1161`; “COLLECTION 2025” at `:157` is stale. Brand conflict: `MIKUCHARMS` (`src/app/layout.tsx:14`), `MIKU` (`index.html:6`, `scripts/seed.ts:339`), `Celestique` in alts and notes. Unsupported claims at `:331`, `:342`, `:346`, `:428`, `:631`.
 - **Impact:** Weak topical clarity, entity disambiguation, E-E-A-T, and AI citation readiness.
 - **Fix:** Reconcile brand identity, use one descriptive H1, demote decorative wordmarks, publish verifiable About/Contact/Materials/Shipping/Privacy/Terms pages with real data and dates.
 
@@ -393,7 +393,7 @@ Severity key: **Critical** = live compromise or takeover; **High** = explicit co
 #### CODE-02 — README “copied verbatim” claim is false
 - **Severity:** High
 - **Confidence:** High
-- **Evidence:** `README.md:7`; root `index.html` is 98,582 bytes vs `public/homepage.html` 134,101 bytes with different SHA256; `index.html:6` says `MIKU`, `public/homepage.html:6` says `MIKACHARMS`; navbar classes differ at `:19-34`.
+- **Evidence:** `README.md:7`; root `index.html` is 98,582 bytes vs `public/homepage.html` 134,101 bytes with different SHA256; `index.html:6` says `MIKU`, `public/homepage.html:6` says `MIKUCHARMS`; navbar classes differ at `:19-34`.
 - **Impact:** False invariant causes edits to the wrong file and silent drift.
 - **Fix:** Correct the claim, remove the unused root copy, or add a checked-in comparison test.
 

@@ -1,4 +1,4 @@
-# MIKACHARMS Store
+# MIKUCHARMS Store
 
 Luxury jewelry storefront and admin dashboard built on top of the existing static homepage.
 
@@ -28,7 +28,7 @@ Phase 1 security hardening and Step 1 homepage conversion. The homepage is compo
    cp .env.example .env.local
    ```
 
-   Fill in your Supabase project URL, anon key, and service role key. The service role key is server-only and must never be prefixed with `NEXT_PUBLIC_`.
+   Fill in your Supabase project URL, publishable key, and service role key. The service role key is server-only and must never be prefixed with `NEXT_PUBLIC_`.
 
 3. Apply the migrations in order. With the Supabase CLI linked to your project:
 
@@ -43,6 +43,7 @@ Phase 1 security hardening and Step 1 homepage conversion. The homepage is compo
    - `supabase/migrations/20261126000000_core_schema.sql`
    - `supabase/migrations/20261126000100_rls.sql`
    - `supabase/migrations/20261126000200_functions.sql`
+   - `supabase/migrations/20261127000000_phase0_security.sql`
 
 4. Seed sample data:
 
@@ -64,7 +65,8 @@ Phase 1 security hardening and Step 1 homepage conversion. The homepage is compo
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Yes | Absolute site URL used by auth callbacks and emails |
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Browser-safe anon key, governed by RLS |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Browser-safe publishable key, governed by RLS |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional | Legacy alias used when no publishable key is set |
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server-only key for trusted mutations and guest carts |
 | `SEED_ADMIN_EMAIL` | Yes | Email used by the seed script for the first admin |
 | `SEED_ADMIN_PASSWORD` | Yes | Password used by the seed script for the first admin |

@@ -7,7 +7,7 @@ import { formatMoney } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Orders | MIKACHARMS" };
+export const metadata: Metadata = { title: "Orders | MIKUCHARMS" };
 
 export default async function AccountOrdersPage() {
   const { supabase, userId } = await requireUser();

@@ -22,7 +22,7 @@ export default function ContentPage({ eyebrow, title, breadcrumb, description, s
       <div className="space-y-12">
         {sections.map((section) => (
           <section key={section.heading}>
-            <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">{section.heading}</h2>
+            <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">{section.heading}</h2>
             <div className="mt-4 space-y-4 border-t border-[#E3DDD2] pt-4">
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="font-sans text-sm leading-relaxed text-[#4A443C]">

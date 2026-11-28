@@ -83,7 +83,7 @@ export default function MfaGate() {
 
   return (
     <section className="max-w-xl rounded-2xl border border-[#D8D0C3] bg-[#FAF8F5] p-6 sm:p-8">
-      <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">Verify with your authenticator</h2>
+      <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Verify with your authenticator</h2>
       <p className="mt-4 font-sans text-xs leading-relaxed text-[#4A443C]">
         Admin access requires a second factor. Add the secret below to an authenticator app, then enter the current
         six-digit code.

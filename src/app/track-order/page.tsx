@@ -3,8 +3,8 @@ import OrderLookupForm from "@/components/orders/OrderLookupForm";
 import PageShell from "@/components/site/PageShell";
 
 export const metadata: Metadata = {
-  title: "Track your order | MIKACHARMS",
-  description: "Look up the status of a MIKACHARMS order."
+  title: "Track your order | MIKUCHARMS",
+  description: "Look up the status of a MIKUCHARMS order."
 };
 
 export default function TrackOrderPage() {

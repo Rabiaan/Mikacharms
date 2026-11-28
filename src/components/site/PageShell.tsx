@@ -33,7 +33,7 @@ export default function PageShell({ eyebrow, title, description, breadcrumb, chi
             </ol>
           </nav>
           <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.3em] text-[#C8BDB0]">{eyebrow}</p>
-          <h1 className="mt-4 font-serif text-5xl font-light uppercase leading-[1.05] tracking-[0.06em] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-4 font-serif text-display font-medium uppercase leading-[1.05] tracking-[0.02em]">
             {title}
           </h1>
           {description ? (

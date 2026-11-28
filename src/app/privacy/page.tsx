@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ContentPage from "@/components/site/ContentPage";
 
 export const metadata: Metadata = {
-  title: "Privacy | MIKACHARMS",
-  description: "How MIKACHARMS handles personal information."
+  title: "Privacy | MIKUCHARMS",
+  description: "How MIKUCHARMS handles personal information."
 };
 
 export default function PrivacyPage() {

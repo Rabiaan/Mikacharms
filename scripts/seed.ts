@@ -66,7 +66,7 @@ async function main(): Promise<void> {
         email: env.SEED_ADMIN_EMAIL,
         password: env.SEED_ADMIN_PASSWORD,
         email_confirm: true,
-        user_metadata: { full_name: "Mikacharms Admin" }
+        user_metadata: { full_name: "Mikucharms Admin" }
       });
       if (created.error || !created.data.user) {
         throw new Error(created.error?.message ?? "Admin user was not created");
@@ -78,7 +78,7 @@ async function main(): Promise<void> {
     unwrap(
       await admin
         .from("profiles")
-        .update({ role: "admin", full_name: "Mikacharms Admin", phone: null })
+        .update({ role: "admin", full_name: "Mikucharms Admin", phone: null })
         .eq("id", adminUserId)
         .select("id")
     );
@@ -88,11 +88,11 @@ async function main(): Promise<void> {
   }
 
   const categories = [
-    { name: "Rings", slug: "rings", image: "/assets/images/mikacharms_rings_stone_pedestal.webp", sort_order: 1 },
-    { name: "Earrings", slug: "earrings", image: "/assets/images/mikacharms_earrings_stone_pedestal.webp", sort_order: 2 },
-    { name: "Necklaces", slug: "necklaces", image: "/assets/images/mikacharms_necklace_stone_pedestal.webp", sort_order: 3 },
-    { name: "Bracelets", slug: "bracelets", image: "/assets/images/mikacharms_bracelet_stone_pedestal.webp", sort_order: 4 },
-    { name: "High Jewelry", slug: "high-jewelry", image: "/assets/images/mikacharms_hero_hand.png", sort_order: 5 }
+    { name: "Rings", slug: "rings", image: "/assets/images/mikucharms_rings_stone_pedestal.webp", sort_order: 1 },
+    { name: "Earrings", slug: "earrings", image: "/assets/images/mikucharms_earrings_stone_pedestal.webp", sort_order: 2 },
+    { name: "Necklaces", slug: "necklaces", image: "/assets/images/mikucharms_necklace_stone_pedestal.webp", sort_order: 3 },
+    { name: "Bracelets", slug: "bracelets", image: "/assets/images/mikucharms_bracelet_stone_pedestal.webp", sort_order: 4 },
+    { name: "High Jewelry", slug: "high-jewelry", image: "/assets/images/mikucharms_hero_hand.png", sort_order: 5 }
   ];
 
   const categoryRows = unwrap(
@@ -351,8 +351,8 @@ async function main(): Promise<void> {
     await admin.from("store_settings").upsert(
       {
         id: true,
-        store_name: "MIKACHARMS",
-        contact_email: "[PLACEHOLDER]@mikacharms.example",
+        store_name: "MIKUCHARMS",
+        contact_email: "[PLACEHOLDER]@mikucharms.example",
         contact_phone: null,
         currency: "USD",
         tax_rate: 0,

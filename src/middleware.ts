@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getPublicEnvOrNull } from "@/lib/env/public";
+import { getPublicEnvOrNull, getSupabasePublishableKey } from "@/lib/env/public";
 import { buildSecurityHeaders } from "@/lib/security/headers";
 
 let hasWarnedMissingEnv = false;
@@ -22,7 +22,7 @@ export async function middleware(request: NextRequest) {
 
   if (env) {
     supabaseHost = new URL(env.NEXT_PUBLIC_SUPABASE_URL).hostname;
-    const supabase = createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    const supabase = createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, getSupabasePublishableKey(env), {
       cookies: {
         getAll() {
           return request.cookies.getAll();

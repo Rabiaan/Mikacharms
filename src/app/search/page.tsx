@@ -4,8 +4,8 @@ import PageShell from "@/components/site/PageShell";
 import { searchProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Search | MIKACHARMS",
-  description: "Find a MIKACHARMS creation."
+  title: "Search | MIKUCHARMS",
+  description: "Find a MIKUCHARMS creation."
 };
 
 interface SearchPageProps {

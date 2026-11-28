@@ -17,7 +17,7 @@ export default function CollectionStory({ product }: { product?: ProductCardProd
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-12 grid grid-cols-1 items-start gap-10 sm:mb-16 lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
           <div className="flex flex-col items-start">
-            <h2 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-light uppercase tracking-[0.08em] text-[#201E1C]">
+            <h2 className="font-serif text-display font-medium uppercase tracking-[0.08em] text-[#201E1C]">
               NEWEST
             </h2>
             <p className="mt-4 max-w-[250px] font-sans text-xs sm:text-sm font-light leading-relaxed text-[#665D50]">
@@ -58,7 +58,7 @@ export default function CollectionStory({ product }: { product?: ProductCardProd
                 <ArrowRightIcon className="h-[14px] w-[14px]" />
               </Link>
             </div>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light uppercase leading-[1.1] tracking-[0.04em] text-[#201E1C]">
+            <h2 className="font-serif text-display font-medium uppercase leading-[1.1] tracking-[0.04em] text-[#201E1C]">
               Summer
               <br />
               Collection
@@ -85,7 +85,7 @@ export default function CollectionStory({ product }: { product?: ProductCardProd
           </Link>
 
           <div className="flex flex-col items-center px-2 text-center lg:px-6">
-            <h3 className="font-serif text-2xl sm:text-3xl font-medium leading-snug text-[#201E1C]">
+            <h3 className="font-serif text-heading font-medium leading-snug text-[#201E1C]">
               {product?.name ?? "[PLACEHOLDER]"}
             </h3>
             <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.22em] text-[#8A8174]">

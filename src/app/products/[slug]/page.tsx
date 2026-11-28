@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const product = getProductBySlug(slug);
   return {
-    title: product ? `${product.name} | MIKACHARMS` : "Creation | MIKACHARMS",
+    title: product ? `${product.name} | MIKUCHARMS` : "Creation | MIKUCHARMS",
     description: product?.description
   };
 }
@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <ProductDetailActions product={product} />
 
           <div className="mt-10">
-            <h2 className="font-serif text-xl uppercase tracking-[0.08em] text-[#201E1C]">The details</h2>
+            <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">The details</h2>
             <ul className="mt-4 space-y-2 border-t border-[#E3DDD2] pt-4 font-sans text-xs leading-relaxed text-[#665D50]">
               {product.specs.map((spec) => (
                 <li key={spec}>{spec}</li>
@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       {related.length > 0 ? (
         <section className="mt-20">
-          <h2 className="mb-8 font-serif text-3xl font-light uppercase tracking-[0.08em] text-[#201E1C]">
+          <h2 className="mb-8 font-serif text-display font-medium uppercase tracking-[0.08em] text-[#201E1C]">
             You may also like
           </h2>
           <ProductGrid products={related} />

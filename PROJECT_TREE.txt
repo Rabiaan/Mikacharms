@@ -1,4 +1,4 @@
-MIKACHARMS project tree
+MIKUCHARMS project tree
 Generated: 2026-11-27
 Excluded: node_modules/ and .next/ contents (generated artifacts)
 
@@ -21,13 +21,13 @@ Excluded: node_modules/ and .next/ contents (generated artifacts)
 ├── public/
 │   └── assets/
 │       └── images/
-│           ├── mikacharms_about_models.jpg
-│           ├── mikacharms_bracelet_stone_pedestal.jpg
-│           ├── mikacharms_earrings_stone_pedestal.jpg
-│           ├── mikacharms_hero_hand.png
-│           ├── mikacharms_hero_hand_full.jpg
-│           ├── mikacharms_necklace_stone_pedestal.jpg
-│           └── mikacharms_rings_stone_pedestal.jpg
+│           ├── mikucharms_about_models.jpg
+│           ├── mikucharms_bracelet_stone_pedestal.jpg
+│           ├── mikucharms_earrings_stone_pedestal.jpg
+│           ├── mikucharms_hero_hand.png
+│           ├── mikucharms_hero_hand_full.jpg
+│           ├── mikucharms_necklace_stone_pedestal.jpg
+│           └── mikucharms_rings_stone_pedestal.jpg
 ├── README.md
 ├── scripts/
 │   ├── check-secrets.ts

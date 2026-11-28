@@ -90,7 +90,7 @@ export default function CartPage() {
           </ul>
 
           <aside className="h-fit rounded-2xl border border-[#E3DDD2] bg-[#FAF8F5] p-6">
-            <h2 className="font-serif text-xl uppercase tracking-[0.08em] text-[#201E1C]">Summary</h2>
+            <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">Summary</h2>
             <div className="mt-6 flex items-center justify-between border-b border-[#E3DDD2] pb-4 font-sans text-sm text-[#4A443C]">
               <span>Subtotal</span>
               <span className="font-qilgabe text-lg text-[#201E1C]">{formatCompactMoney(subtotal)}</span>

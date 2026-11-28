@@ -7,8 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Order received | MIKACHARMS",
-  description: "Review a confirmed MIKACHARMS order."
+  title: "Order received | MIKUCHARMS",
+  description: "Review a confirmed MIKUCHARMS order."
 };
 
 interface OrderSuccessPageProps {
@@ -38,7 +38,7 @@ export default async function OrderSuccessPage({ searchParams }: OrderSuccessPag
     >
       {result?.ok && result.order ? (
         <section className="rounded-2xl border border-[#D8D0C3] bg-[#FAF8F5] p-6 sm:p-8">
-          <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-[#201E1C]">{result.order.orderNumber}</h2>
+          <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">{result.order.orderNumber}</h2>
           <p className="mt-3 font-sans text-xs text-[#665D50]">
             Order status: {result.order.orderStatus} · Payment: {result.order.paymentStatus}
           </p>
