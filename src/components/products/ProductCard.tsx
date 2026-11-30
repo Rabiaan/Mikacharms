@@ -62,14 +62,23 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
           ) : null}
         </div>
 
-        <IconButton
-          onClick={() => toggleWishlist(product)}
-          aria-label={`${saved ? "Remove" : "Save"} ${product.name} ${saved ? "from" : "to"} wishlist`}
-          aria-pressed={saved}
-          className={`absolute top-3 right-3 z-20 ${saved ? "icon-btn--saved" : "icon-btn--on-image"}`}
-        >
-          {saved ? <HeartFilledIcon /> : <HeartIcon />}
-        </IconButton>
+        <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
+          <IconButton
+            onClick={() => toggleWishlist(product)}
+            aria-label={`${saved ? "Remove" : "Save"} ${product.name} ${saved ? "from" : "to"} wishlist`}
+            aria-pressed={saved}
+            className={saved ? "icon-btn--saved" : "icon-btn--solid-dark"}
+          >
+            {saved ? <HeartFilledIcon /> : <HeartIcon />}
+          </IconButton>
+          <IconButton
+            onClick={() => addToCart(product)}
+            aria-label={`Add ${product.name} to bag`}
+            className="icon-btn--solid-dark"
+          >
+            <BagIcon />
+          </IconButton>
+        </div>
 
         <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-20">
           <button
@@ -96,27 +105,18 @@ export default function ProductCard({ product }: { product: ProductCardProduct }
             {product.specs[0] ?? "[PLACEHOLDER]"}
           </p>
         </div>
-        <div className="pt-2 border-t border-[#EAE4D9] flex items-center justify-between gap-3">
-          <div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-base font-qilgabe price-spacing font-semibold text-[#1F1D1A]">
-                {formatCompactMoney(product.price)}
+        <div className="pt-2 border-t border-[#EAE4D9]">
+          <div className="flex items-baseline gap-2">
+            <span className="text-base font-qilgabe price-spacing font-semibold text-[#1F1D1A]">
+              {formatCompactMoney(product.price)}
+            </span>
+            {product.compareAtPrice ? (
+              <span className="text-xs price-spacing text-[#9E9587] line-through">
+                {formatCompactMoney(product.compareAtPrice)}
               </span>
-              {product.compareAtPrice ? (
-                <span className="text-xs price-spacing text-[#9E9587] line-through">
-                  {formatCompactMoney(product.compareAtPrice)}
-                </span>
-              ) : null}
-            </div>
-            <span className="text-[10px] text-[#857B6C] uppercase tracking-widest">Complimentary Insured Shipping</span>
+            ) : null}
           </div>
-          <IconButton
-            onClick={() => addToCart(product)}
-            aria-label={`Add ${product.name} to bag`}
-            className="relative z-20 icon-btn--solid-dark"
-          >
-            <BagIcon />
-          </IconButton>
+          <span className="text-[10px] text-[#857B6C] uppercase tracking-widest">Complimentary Insured Shipping</span>
         </div>
       </div>
 
