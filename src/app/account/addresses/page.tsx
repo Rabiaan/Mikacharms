@@ -1,20 +1,39 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
+import type { QueryResultRow } from "pg";
+import { z } from "zod";
 import PageShell from "@/components/site/PageShell";
+import { siteConfig } from "@/config/site";
 import { requireUser } from "@/lib/auth-guard";
+import { query } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: `Addresses | ${siteConfig.brand.name}` };
 
+const addressSchema = z.object({
+  line1: z.string(),
+  line2: z.string().nullable().optional(),
+  city: z.string(),
+  region: z.string().nullable().optional(),
+  postal_code: z.string(),
+  country: z.string()
+}).strict();
+
+interface ProfileRow extends QueryResultRow {
+  phone: string | null;
+  default_address: unknown;
+}
+
 export default async function AccountAddressesPage() {
-  const { supabase, userId } = await requireUser();
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("phone, default_address")
-    .eq("id", userId)
-    .maybeSingle();
-  const address = profile?.default_address;
+  const { userId } = await requireUser();
+  const { rows } = await query<ProfileRow>(
+    "select phone, default_address from public.profiles where id = $1",
+    [userId],
+    userId
+  );
+  const profile = rows[0];
+  const parsed = addressSchema.safeParse(profile?.default_address);
+  const address = parsed.success ? parsed.data : null;
 
   return (
     <PageShell eyebrow="Your account" title="Addresses" breadcrumb="Addresses" description="Your saved delivery details.">

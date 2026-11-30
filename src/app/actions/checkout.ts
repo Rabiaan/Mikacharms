@@ -1,15 +1,11 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { z } from "zod";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient as createServerClient } from "@/lib/supabase/server";
+import type { QueryResultRow } from "pg";
+import { auth } from "@/lib/auth/server";
+import { query } from "@/lib/db";
 import { assertSameOrigin, getClientIdentifier } from "@/lib/security/request";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
-import {
-  CART_SESSION_COOKIE,
-  verifyCartSessionToken
-} from "@/lib/security/session";
 
 const checkoutSchema = z.object({
   email: z.string().trim().email().max(254),
@@ -26,7 +22,11 @@ const checkoutSchema = z.object({
   paymentMethod: z.literal("cod"),
   couponCode: z.string().trim().regex(/^[A-Z0-9_-]{3,40}$/).nullable().optional(),
   notes: z.string().trim().max(1000).nullable().optional(),
-  idempotencyKey: z.string().uuid()
+  idempotencyKey: z.string().uuid(),
+  items: z.array(z.object({
+    slug: z.string().regex(/^[a-z0-9-]{1,120}$/),
+    quantity: z.number().int().min(1).max(100)
+  }).strict()).min(1).max(50)
 }).strict();
 
 interface CheckoutResult {
@@ -36,6 +36,15 @@ interface CheckoutResult {
   lookupTokenExpiresAt?: string;
   duplicate?: boolean;
   error?: string;
+}
+
+interface OrderRow extends QueryResultRow {
+  order_id: string;
+  order_number: string;
+  total: string | number;
+  lookup_token: string | null;
+  lookup_token_expires_at: string | null;
+  duplicate: boolean;
 }
 
 export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
@@ -49,46 +58,34 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
     }
 
     const data = parsed.data;
-    const authClient = await createServerClient();
-    if (!authClient) {
-      return { ok: false, error: "Checkout is temporarily unavailable" };
-    }
-    const { data: authData } = await authClient.auth.getUser();
-    const user = authData.user ?? null;
-
-    let sessionIdHash: string | null = null;
-    if (!user) {
-      const cookieStore = await cookies();
-      const session = verifyCartSessionToken(cookieStore.get(CART_SESSION_COOKIE)?.value);
-      if (!session) {
-        return { ok: false, error: "Checkout session expired" };
-      }
-      sessionIdHash = session.sessionIdHash;
+    const { data: session } = await auth.getSession();
+    const userId = session?.user?.id ?? null;
+    const email = session?.user?.email?.toLowerCase() ?? null;
+    if (email && email !== data.email.toLowerCase()) {
+      return { ok: false, error: "Use the email address on your account" };
     }
 
-    const admin = createAdminClient();
-    const { data: orders, error } = await admin.rpc("place_order", {
-      p_user_id: user?.id ?? null,
-      p_session_id_hash: sessionIdHash,
-      p_idempotency_key: data.idempotencyKey,
-      p_email: data.email,
-      p_phone: data.phone ?? null,
-      p_shipping_address: data.shippingAddress,
-      p_shipping_method: data.shippingMethod ?? null,
-      p_payment_method: "cod",
-      p_coupon_code: data.couponCode ?? null,
-      p_notes: data.notes ?? null
-    });
+    const { rows } = await query<OrderRow>(
+      "select * from public.place_order($1, $2::jsonb, $3, $4, $5, $6::jsonb, $7, $8, $9, $10)",
+      [
+        userId,
+        JSON.stringify(data.items),
+        data.idempotencyKey,
+        data.email.toLowerCase(),
+        data.phone ?? null,
+        JSON.stringify(data.shippingAddress),
+        data.shippingMethod ?? null,
+        data.paymentMethod,
+        data.couponCode ?? null,
+        data.notes ?? null
+      ],
+      userId
+    );
 
-    const order = orders?.[0];
-    if (error || !order) {
-      console.error("Checkout RPC failed");
+    const order = rows[0];
+    if (!order) {
+      console.warn("Checkout RPC returned no order");
       return { ok: false, error: "Unable to place order" };
-    }
-
-    if (!order.duplicate) {
-      const cookieStore = await cookies();
-      cookieStore.delete(CART_SESSION_COOKIE);
     }
 
     console.info("Checkout completed", { duplicate: order.duplicate });
@@ -103,7 +100,7 @@ export async function submitCheckout(input: unknown): Promise<CheckoutResult> {
     if (caught instanceof Error && caught.message === "Too many requests") {
       return { ok: false, error: "Too many requests" };
     }
-    console.warn("Checkout rejected");
+    console.warn("Checkout rejected", { reason: caught instanceof Error ? caught.message : "unknown" });
     return { ok: false, error: "Unable to place order" };
   }
 }

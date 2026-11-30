@@ -2,28 +2,32 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-let supabaseHost = null;
 
-if (supabaseUrl) {
+function safeHostname(value) {
+  if (!value) {
+    return null;
+  }
   try {
-    const parsed = new URL(supabaseUrl);
+    const parsed = new URL(value);
     if (parsed.protocol === "https:" && /^[a-z0-9.-]+$/i.test(parsed.hostname) && !parsed.hostname.startsWith("*")) {
-      supabaseHost = parsed.hostname;
+      return parsed.hostname;
     }
   } catch {
-    supabaseHost = null;
+    return null;
   }
+  return null;
 }
 
-const supabaseSource = supabaseHost ? ` https://${supabaseHost}` : "";
+const authHost = safeHostname(process.env.NEON_AUTH_BASE_URL);
+const remoteSources = authHost ? ` https://${authHost}` : "";
+
 const publicContentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  `img-src 'self' data: https://images.unsplash.com https://images.pexels.com${supabaseSource}`,
-  `connect-src 'self'${supabaseSource}`,
+  `img-src 'self' data: https://images.unsplash.com https://images.pexels.com${remoteSources}`,
+  `connect-src 'self'${remoteSources}`,
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
@@ -48,7 +52,7 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/((?!account|checkout|admin|login|signup).*)",
+        source: "/((?!account|checkout|admin|login|signup|forgot-password|reset-password).*)",
         headers: publicSecurityHeaders.map(({ key, value }) => ({ key, value }))
       }
     ];
@@ -58,7 +62,7 @@ const nextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "images.pexels.com" },
-      ...(supabaseHost ? [{ protocol: "https", hostname: supabaseHost }] : [])
+      ...(authHost ? [{ protocol: "https", hostname: authHost }] : [])
     ]
   }
 };

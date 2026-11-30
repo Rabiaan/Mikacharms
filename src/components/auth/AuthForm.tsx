@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { requestPasswordReset, signIn, signUp, updatePassword } from "@/app/actions/auth";
@@ -47,11 +47,18 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [resetToken, setResetToken] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
   const text = copy[mode];
+
+  useEffect(() => {
+    if (mode === "reset") {
+      setResetToken(new URLSearchParams(window.location.search).get("token") ?? "");
+    }
+  }, [mode]);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -60,6 +67,11 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
 
     if (mode === "reset" && password !== confirmPassword) {
       setError("Passwords do not match");
+      return;
+    }
+
+    if (mode === "reset" && !resetToken) {
+      setError("This reset link is no longer valid");
       return;
     }
 
@@ -73,7 +85,7 @@ export default function AuthForm({ mode }: { mode: AuthMode }) {
       } else if (mode === "forgot") {
         result = await requestPasswordReset({ email });
       } else {
-        result = await updatePassword({ password });
+        result = await updatePassword({ password, token: resetToken });
       }
 
       if (result.ok) {

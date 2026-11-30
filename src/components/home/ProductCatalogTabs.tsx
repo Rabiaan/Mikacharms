@@ -116,14 +116,21 @@ export default function ProductCatalogTabs({ tabs }: { tabs: ProductCatalogTab[]
     };
   }, [measureIndicator]);
 
-  useEffect(() => {
-    const tab = tabRefs.current[activeIndex];
-    tab?.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-      block: "nearest",
-      inline: "center"
-    });
-  }, [activeIndex, prefersReducedMotion]);
+  const centerTab = useCallback(
+    (index: number) => {
+      const tablist = tablistRef.current;
+      const tab = tabRefs.current[index];
+      if (!tablist || !tab) {
+        return;
+      }
+      const left = tab.offsetLeft - (tablist.clientWidth - tab.offsetWidth) / 2;
+      tablist.scrollTo({
+        left: Math.max(0, left),
+        behavior: prefersReducedMotion ? "auto" : "smooth"
+      });
+    },
+    [prefersReducedMotion]
+  );
 
   const selectTab = useCallback(
     (index: number) => {
@@ -132,6 +139,7 @@ export default function ProductCatalogTabs({ tabs }: { tabs: ProductCatalogTab[]
       }
       clearTimers();
       setActiveIndex(index);
+      centerTab(index);
       if (prefersReducedMotion) {
         setRenderedIndex(index);
         setPhase("idle");
@@ -151,7 +159,7 @@ export default function ProductCatalogTabs({ tabs }: { tabs: ProductCatalogTab[]
       }, 150);
       timersRef.current.push(firstTimer);
     },
-    [activeIndex, clearTimers, prefersReducedMotion]
+    [activeIndex, centerTab, clearTimers, prefersReducedMotion]
   );
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -169,7 +177,7 @@ export default function ProductCatalogTabs({ tabs }: { tabs: ProductCatalogTab[]
     }
     event.preventDefault();
     selectTab(nextIndex);
-    tabRefs.current[nextIndex]?.focus();
+    tabRefs.current[nextIndex]?.focus({ preventScroll: true });
   };
 
   const activeTab = tabs[activeIndex] ?? tabs[0];

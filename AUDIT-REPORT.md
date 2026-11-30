@@ -1,5 +1,7 @@
 # MIKUCHARMS — Full Combined Audit Report
 
+> **Historical notice (2026-11-30):** This report records the 2026-11-27 Supabase-era audit. Supabase-specific findings, paths, roles, and evidence below are historical and may no longer describe the current implementation, which uses Neon Postgres + Neon Auth. No new findings are added here; revalidate each item before treating it as open.
+
 - **Audit date:** 2026-11-27
 - **Target:** `D:\Web-Projects\Mikucharms\vanilla-site-backup`
 - **Source state:** No Git repository; working tree reviewed as-is. Generated `.next/` and `tsconfig.tsbuildinfo` were present, and `npm run build` regenerated `.next/` during verification.

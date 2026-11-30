@@ -280,3 +280,87 @@ At the end of each task, include a short **Security Notes** section covering:
 4. Any vulnerabilities spotted in existing code
 
 If a request would violate this file, stop, say which rule it violates, and offer a compliant alternative before proceeding.
+
+
+## Server Process Management (IMPORTANT)
+
+When running the development or production server for testing:
+
+1. **Avoid unnecessary background processes.** Do not start multiple instances of the same server.
+2. **Use a fixed port** unless another port is explicitly required.
+3. **Check port availability** before starting a new server.
+4. **Track the server PID** whenever using PowerShell `Start-Process`.
+5. **Do not leave test servers running indefinitely.**
+6. After completing browser tests, API checks, or health checks:
+   - Stop the server process that was started for testing.
+   - Terminate its child processes if necessary.
+   - Remove temporary PID files.
+7. Use a `try/finally` block to guarantee cleanup, even if a test fails.
+8. Never terminate unrelated Node.js processes or servers.
+9. Do not repeatedly restart the server if it is already running and responding correctly.
+10. Do not use infinite polling, endless sleep commands, or repeated health checks.
+
+### Server Testing Workflow
+
+- Start the server.
+- Wait a maximum of 10 seconds for startup.
+- Check the HTTP response.
+- Perform the required tests.
+- Stop the server after testing is complete.
+- Report the server status and test results.
+
+### PowerShell Cleanup Example
+
+After testing, use the recorded PID:
+
+```powershell
+if (Test-Path $pidFile) {
+    $serverPid = [int](Get-Content $pidFile)
+    $server = Get-Process -Id $serverPid -ErrorAction SilentlyContinue
+
+    if ($server) {
+        Stop-Process -Id $serverPid -Force
+    }
+
+    Remove-Item $pidFile -Force
+}
+```
+
+**Important:** Only terminate processes created by the current testing session. Never kill unrelated running applications.
+
+## CRITICAL: NO HANGING SERVER PROCESSES
+
+The agent MUST NOT leave temporary servers running after completing a task.
+
+### Mandatory Rules
+
+1. Never launch a server using `Start-Process` without a defined cleanup procedure.
+2. Never leave a temporary Next.js, Node.js, npm, or Vite server running after testing.
+3. Do not start another server if the existing server is already responding correctly.
+4. Do not use background servers unless browser testing explicitly requires them.
+5. Every server startup MUST have a corresponding shutdown operation.
+6. Server startup and testing MUST be wrapped in a PowerShell `try/finally` block.
+7. The `finally` block MUST execute even when testing fails.
+8. Track the exact PID of the process created by the current task.
+9. Stop only processes created by the current task. Never terminate unrelated Node.js processes.
+10. Do not repeatedly execute server startup commands to check whether a website works.
+
+### Required Testing Procedure
+
+- Check whether port 3100 is already occupied.
+- If an existing server responds with HTTP 200, reuse it.
+- Otherwise, start the server.
+- Wait up to 10 seconds for readiness.
+- Perform the required tests.
+- Stop the newly created server and its associated child processes.
+- Verify that the temporary server has stopped.
+- Delete temporary PID files.
+- Report the test results.
+
+### IMPORTANT
+
+If the user explicitly requests a persistent development server, keep it running.
+
+Otherwise, all temporary testing servers MUST be shut down after testing.
+
+Never report a task as completed while an unnecessary temporary server remains running.

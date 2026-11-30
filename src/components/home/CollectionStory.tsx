@@ -25,7 +25,7 @@ export default function CollectionStory({ product }: { product?: ProductCardProd
               Discover signature pieces from the current celestial haute joaillerie collection.
             </p>
             <IconButton
-              href="#our-products-section"
+              href="#products"
               aria-label="Scroll to collection"
               className="mt-6 icon-btn--on-light"
             >

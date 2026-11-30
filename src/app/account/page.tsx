@@ -1,20 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { QueryResultRow } from "pg";
 import PageShell from "@/components/site/PageShell";
 import { siteConfig } from "@/config/site";
 import { requireUser } from "@/lib/auth-guard";
+import { query } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: `Account | ${siteConfig.brand.name}` };
 
+interface ProfileRow extends QueryResultRow {
+  full_name: string;
+  phone: string | null;
+  role: string;
+  created_at: Date | string;
+}
+
 export default async function AccountPage() {
-  const { supabase, userId } = await requireUser();
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("id, full_name, phone, role, created_at")
-    .eq("id", userId)
-    .maybeSingle();
+  const { userId } = await requireUser();
+  const { rows } = await query<ProfileRow>(
+    "select full_name, phone, role, created_at from public.profiles where id = $1",
+    [userId],
+    userId
+  );
+  const profile = rows[0];
 
   return (
     <PageShell

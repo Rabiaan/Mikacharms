@@ -3,11 +3,11 @@ create extension if not exists pgcrypto;
 create type public.user_role as enum ('admin', 'customer');
 create type public.order_status as enum ('pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled', 'refunded');
 create type public.payment_status as enum ('pending', 'paid', 'failed', 'refunded');
-create type public.payment_method as enum ('cod', 'stripe');
+create type public.payment_method as enum ('cod');
 create type public.coupon_type as enum ('percent', 'fixed');
 
 create table public.profiles (
-  id uuid primary key references auth.users (id) on delete cascade,
+  id uuid primary key references neon_auth.user (id) on delete cascade,
   full_name text not null default '',
   phone text,
   role public.user_role not null default 'customer',
@@ -75,13 +75,15 @@ create table public.cart_items (
   cart_id uuid not null references public.carts (id) on delete cascade,
   product_id uuid not null references public.products (id) on delete cascade,
   variant_id uuid references public.product_variants (id) on delete set null,
-  quantity integer not null check (quantity > 0),
+  quantity integer not null check (quantity between 1 and 100),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
 create unique index cart_items_unique_product_variant
   on public.cart_items (cart_id, product_id, coalesce(variant_id, '00000000-0000-0000-0000-000000000000'::uuid));
+
+create sequence if not exists public.order_number_seq;
 
 create table public.orders (
   id uuid primary key default gen_random_uuid(),
@@ -95,14 +97,26 @@ create table public.orders (
   shipping_fee numeric(12, 2) not null default 0 check (shipping_fee >= 0),
   discount numeric(12, 2) not null default 0 check (discount >= 0),
   total numeric(12, 2) not null check (total >= 0),
-  payment_method public.payment_method not null,
+  payment_method public.payment_method not null default 'cod',
   payment_status public.payment_status not null default 'pending',
   order_status public.order_status not null default 'pending',
   coupon_code text,
   notes text,
+  lookup_token_hash text,
+  lookup_token_expires_at timestamptz,
+  idempotency_key uuid,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  constraint orders_email_format check (email = lower(trim(email)) and length(email) between 5 and 254 and email ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'),
+  constraint orders_phone_length check (phone is null or length(phone) between 5 and 32),
+  constraint orders_shipping_method_length check (shipping_method is null or length(shipping_method) <= 120),
+  constraint orders_notes_length check (notes is null or length(notes) <= 1000)
 );
+
+create unique index orders_lookup_token_hash_key
+  on public.orders (lookup_token_hash) where lookup_token_hash is not null;
+create unique index orders_idempotency_key_key
+  on public.orders (idempotency_key) where idempotency_key is not null;
 
 create table public.order_items (
   id uuid primary key default gen_random_uuid(),
@@ -166,15 +180,14 @@ create table public.shipping_rates (
 
 create table public.store_settings (
   id boolean primary key default true check (id),
-  store_name text not null default 'MIKU',
+  store_name text not null default 'MIKUCHARMS',
   logo_url text,
   contact_email text,
   contact_phone text,
   address jsonb,
-  currency text not null default 'USD',
+  currency text not null default 'PKR',
   tax_rate numeric(5, 2) not null default 0 check (tax_rate >= 0),
   cod_enabled boolean not null default true,
-  stripe_enabled boolean not null default false,
   updated_at timestamptz not null default now()
 );
 
@@ -221,59 +234,43 @@ create trigger zones_updated_at before update on public.shipping_zones for each 
 create trigger rates_updated_at before update on public.shipping_rates for each row execute function public.set_updated_at();
 create trigger settings_updated_at before update on public.store_settings for each row execute function public.set_updated_at();
 
-create or replace function public.handle_new_user()
-returns trigger
-language plpgsql
-security definer
-set search_path = public
-as $$
-begin
-  insert into public.profiles (id, full_name, phone)
-  values (
-    new.id,
-    coalesce(new.raw_user_meta_data ->> 'full_name', ''),
-    nullif(new.raw_user_meta_data ->> 'phone', '')
-  )
-  on conflict (id) do nothing;
-  return new;
-end;
-$$;
+alter table public.profiles enable row level security;
+alter table public.categories enable row level security;
+alter table public.products enable row level security;
+alter table public.product_variants enable row level security;
+alter table public.carts enable row level security;
+alter table public.cart_items enable row level security;
+alter table public.orders enable row level security;
+alter table public.order_items enable row level security;
+alter table public.coupons enable row level security;
+alter table public.coupon_redemptions enable row level security;
+alter table public.shipping_zones enable row level security;
+alter table public.shipping_rates enable row level security;
+alter table public.store_settings enable row level security;
+alter table public.order_events enable row level security;
 
-create trigger on_auth_user_created
-  after insert on auth.users
-  for each row execute function public.handle_new_user();
+create policy profiles_owner_select on public.profiles for select using (id = nullif(current_setting('app.user_id', true), '')::uuid);
+create policy profiles_owner_insert on public.profiles for insert with check (id = nullif(current_setting('app.user_id', true), '')::uuid);
+create policy profiles_owner_update on public.profiles for update using (id = nullif(current_setting('app.user_id', true), '')::uuid);
 
-create or replace function public.is_admin(p_user_id uuid)
-returns boolean
-language sql
-security definer
-stable
-set search_path = public
-as $$
-  select exists (
-    select 1 from public.profiles
-    where id = p_user_id and role = 'admin'
-  );
-$$;
+create policy catalog_select on public.categories for select using (true);
+create policy catalog_select on public.products for select using (true);
+create policy catalog_select on public.product_variants for select using (true);
+create policy catalog_select on public.shipping_zones for select using (true);
+create policy catalog_select on public.shipping_rates for select using (true);
+create policy catalog_select on public.store_settings for select using (true);
 
-create or replace function public.prevent_profile_role_change()
-returns trigger
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  v_caller_role text := coalesce(current_setting('request.jwt.claim.role', true), current_user::text, '');
-begin
-  if new.role is distinct from old.role
-     and v_caller_role not in ('service_role', 'postgres', 'supabase_admin')
-     and not public.is_admin(auth.uid()) then
-    raise exception 'Only administrators can change a profile role';
-  end if;
-  return new;
-end;
-$$;
+create policy carts_owner_select on public.carts for select using (user_id = nullif(current_setting('app.user_id', true), '')::uuid);
+create policy carts_owner_insert on public.carts for insert with check (user_id = nullif(current_setting('app.user_id', true), '')::uuid);
+create policy carts_owner_update on public.carts for update using (user_id = nullif(current_setting('app.user_id', true), '')::uuid);
+create policy carts_owner_delete on public.carts for delete using (user_id = nullif(current_setting('app.user_id', true), '')::uuid);
 
-create trigger profiles_role_guard
-  before update on public.profiles
-  for each row execute function public.prevent_profile_role_change();
+create policy cart_items_owner_select on public.cart_items for select using (exists (select 1 from public.carts c where c.id = cart_id and c.user_id = nullif(current_setting('app.user_id', true), '')::uuid));
+create policy cart_items_owner_insert on public.cart_items for insert with check (exists (select 1 from public.carts c where c.id = cart_id and c.user_id = nullif(current_setting('app.user_id', true), '')::uuid));
+create policy cart_items_owner_update on public.cart_items for update using (exists (select 1 from public.carts c where c.id = cart_id and c.user_id = nullif(current_setting('app.user_id', true), '')::uuid));
+create policy cart_items_owner_delete on public.cart_items for delete using (exists (select 1 from public.carts c where c.id = cart_id and c.user_id = nullif(current_setting('app.user_id', true), '')::uuid));
+
+create policy orders_owner_select on public.orders for select using (user_id = nullif(current_setting('app.user_id', true), '')::uuid);
+create policy order_items_owner_select on public.order_items for select using (exists (select 1 from public.orders o where o.id = order_id and o.user_id = nullif(current_setting('app.user_id', true), '')::uuid));
+create policy coupon_redemptions_owner_select on public.coupon_redemptions for select using (user_id = nullif(current_setting('app.user_id', true), '')::uuid);
+create policy order_events_admin_select on public.order_events for select using (exists (select 1 from public.profiles p where p.id = nullif(current_setting('app.user_id', true), '')::uuid and p.role = 'admin'));

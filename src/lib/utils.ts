@@ -12,7 +12,9 @@ export function slugify(input: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export function formatMoney(value: number, currency = "USD"): string {
+export const STORE_CURRENCY = "PKR";
+
+export function formatMoney(value: number, currency = STORE_CURRENCY): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency,
@@ -21,7 +23,7 @@ export function formatMoney(value: number, currency = "USD"): string {
   }).format(value);
 }
 
-export function formatCompactMoney(value: number, currency = "USD"): string {
+export function formatCompactMoney(value: number, currency = STORE_CURRENCY): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency,

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { lookupOrder } from "@/app/actions/order-lookup";
+import { lookupOrderForPage } from "@/app/actions/order-lookup";
 import PageShell from "@/components/site/PageShell";
 import { siteConfig } from "@/config/site";
-import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -22,11 +21,8 @@ export default async function OrderSuccessPage({ searchParams }: OrderSuccessPag
   const raw = Array.isArray(params.order) ? params.order[0] : params.order;
   const orderNumber = typeof raw === "string" && orderNumberPattern.test(raw) ? raw : null;
 
-  const supabase = await createClient();
-  const user = supabase ? (await supabase.auth.getUser()).data.user : null;
-
-  const result = orderNumber && user
-    ? await lookupOrder({ orderNumber, lookupToken: null })
+  const result = orderNumber
+    ? await lookupOrderForPage(orderNumber)
     : null;
 
   return (

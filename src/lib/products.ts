@@ -1,5 +1,3 @@
-import "server-only";
-
 import { siteConfig } from "@/config/site";
 import { formatCompactMoney } from "@/lib/utils";
 import type { CategoryHighlight, HomeCatalogProduct, ProductCardProduct, ProductCatalogTab, ProductMetalValue } from "@/types/product";

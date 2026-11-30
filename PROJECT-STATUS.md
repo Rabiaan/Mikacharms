@@ -1,102 +1,37 @@
-# MIKUCHARMS - Headless Store Project
+# MIKUCHARMS - Store Project Status
 
-## Current Status: Phase 4 - Connecting Frontend to Backend
+## Current Status: Neon Migration
 
----
+The application is a Next.js storefront using Neon Postgres for data and Neon Auth for hosted authentication. Supabase is no longer the active backend.
 
-## What This Project Is
+## Current Stack
 
-A luxury jewelry e-commerce store with:
-- **Frontend**: Vanilla HTML/CSS site (this folder: `vanilla-site/`)
-- **Backend**: WordPress + WooCommerce at `http://localhost/mikucharms/`
-- **API**: GraphQL via WPGraphQL + WooGraphQL plugins
-- **Checkout**: Redirect to WordPress checkout page
+- **Frontend**: Next.js App Router, React, Tailwind CSS
+- **Database**: Neon Postgres with RLS enforced through the `mk_app` database role and `app.user_id` session setting
+- **Auth**: Neon Managed Auth via `@neon/auth` and the `/api/auth/[...path]` route handler
+- **Catalog**: Static catalog in `src/lib/products.ts`, seeded into Neon by `npm run db:neon:seed`
+- **Checkout**: Server action recomputes prices, shipping, discounts, and stock in SQL via `public.place_order`
 
----
+## Completed Work
 
-## What's Been Done (Phases 1-3)
+- Neon project and branch linked with the Neon CLI.
+- Core schema, security functions, app role, and role guard migrations applied from `neon/migrations/`.
+- Signup, signin, password reset, account pages, admin role check, navbar session, middleware, CSP, and image hosts migrated to Neon.
+- Checkout and order lookup migrated to server-computed SQL functions.
+- Supabase clients, env vars, package dependencies, and migration directory removed.
 
-1. WordPress installed locally at `http://localhost/mikucharms/`
-2. WooCommerce set up with store details, currency, tax, shipping
-3. Products created in WooCommerce (categories: Rings, Earrings, Necklaces, Bracelets)
-4. WooCommerce REST API keys generated (stored in `wordpress-headless-plan.txt`)
-5. Plugins installed:
-   - WooCommerce
-   - WooCommerce Stripe Gateway
-   - WPGraphQL
-   - WPGraphQL for WooCommerce (WooGraphQL)
-   - JWT Authentication for WP-API
-   - Wordfence
+## Verification
 
----
+- `npm run typecheck`
+- `npm run lint`
+- `npm run build`
+- `npm audit --audit-level=high`
+- `npm run db:neon:migrate`
+- `npm run db:neon:seed`
+- Production smoke test on port 3100, with the server stopped afterward.
 
-## What Needs To Be Done (Phase 4)
+## Remaining Work
 
-### Step 1: Enable CORS on WordPress
-- Add CORS headers to `functions.php` so the frontend can call the GraphQL API
-- The frontend runs on a different origin than `http://localhost/mikucharms/`
-
-### Step 2: Verify GraphQL Works
-- Open `http://localhost/mikucharms/graphql` - should show GraphiQL IDE
-- Test query: `{ products { nodes { name, price } } }`
-
-### Step 3: Create JavaScript Files
-```
-vanilla-site/js/
-├── config.js       - WordPress URL constants
-├── api.js          - GraphQL client (fetch products, categories)
-├── products.js     - Render product cards into the grid
-├── cart.js         - Add-to-cart via WooCommerce Store API
-└── app.js          - Initialize everything, wire category filters
-```
-
-### Step 4: Update index.html
-- Replace 10 hardcoded product cards with dynamic `<div id="products-grid">`
-- Add `<script>` tags for JS files
-- Make category filter buttons functional
-
-### Step 5: Category Filtering
-- Filter buttons (ALL CREATIONS, RINGS, EARRINGS, NECKLACES, BRACELETS)
-- Filter by GraphQL category slug
-
-### Step 6: Checkout
-- "Add to Bag" uses Store API: `POST /wp-json/wc/store/v1/cart/add-item`
-- "Proceed to Checkout" redirects to `http://localhost/mikucharms/checkout/`
-
----
-
-## File Overview
-
-| File | Purpose |
-|------|---------|
-| `index.html` | Main HTML - hero, about, products, footer |
-| `css/styles.css` | Tailwind CSS compiled styles |
-| `assets/images/` | Hero and category images (stone pedestals) |
-| `wordpress-headless-plan.txt` | Full setup plan + API keys |
-| `PROJECT-STATUS.md` | This file - project tracking |
-
----
-
-## Key URLs
-
-- WordPress Admin: `http://localhost/mikucharms/wp-admin/`
-- GraphQL Endpoint: `http://localhost/mikucharms/graphql`
-- REST API: `http://localhost/mikucharms/wp-json/wc/v3/`
-- Store API (cart): `http://localhost/mikucharms/wp-json/wc/store/v1/`
-- Checkout Page: `http://localhost/mikucharms/checkout/`
-
----
-
-## Design Notes
-
-- Brand name: **MIKUCHARMS**
-- Color palette: Warm stone tones (#C8BDB0, #F7F5F0, #201E1C, #FAF8F5)
-- Typography: Bodoni Moda, Cinzel, Cormorant Garamond (serif), Plus Jakarta Sans (sans)
-- Product images in the existing HTML use Unsplash placeholders - will be replaced by WooCommerce product images
-- The hero section, about section, and "OUR PRODUCTS" quadrant section use local images from `assets/images/`
-
----
-
-## Next Action
-
-User is moving `vanilla-site` folder into the WordPress directory so the assistant can explore the WordPress theme structure and write the CORS + GraphQL integration code.
+- Admin dashboard remains fail-closed until Neon Managed Auth MFA is available or an approved MFA provider is integrated.
+- Shared-store rate limiting is still process-local; use Redis/Upstash/Cloudflare before high-traffic launch.
+- Add automated access-control, checkout price-tamper, IDOR, and replay tests.

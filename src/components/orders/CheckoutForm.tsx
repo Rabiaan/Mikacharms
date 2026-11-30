@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { submitCheckout } from "@/app/actions/checkout";
 import PageShell from "@/components/site/PageShell";
 import { siteConfig } from "@/config/site";
+import { useStore } from "@/hooks/useStore";
+import { formatCompactMoney } from "@/lib/utils";
 
 type CheckoutResult = Awaited<ReturnType<typeof submitCheckout>>;
 
@@ -27,7 +29,7 @@ const emptyAddress: AddressState = {
   country: "US"
 };
 
-export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
+export default function CheckoutForm() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -38,6 +40,8 @@ export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CheckoutResult | null>(null);
   const [pending, setPending] = useState(false);
+  const { cartItems, clearCart } = useStore();
+  const subtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
 
   useEffect(() => {
     setIdempotencyKey(crypto.randomUUID());
@@ -67,10 +71,12 @@ export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
         paymentMethod: "cod",
         couponCode: couponCode.trim() || null,
         notes: notes.trim() || null,
-        idempotencyKey
+        idempotencyKey,
+        items: cartItems.map((item) => ({ slug: item.slug, quantity: item.quantity }))
       });
       setResult(response);
       if (response.ok) {
+        clearCart();
         setIdempotencyKey(crypto.randomUUID());
         router.refresh();
       } else {
@@ -91,12 +97,65 @@ export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
       description="Your details are validated on the server. Prices, shipping, and discounts are recalculated from the catalogue."
       wide
     >
-      {!cartReady ? (
-        <p role="status" className="mb-8 rounded-none border border-[#D8D0C3] bg-[#FAF8F5] px-5 py-4 font-sans text-xs leading-relaxed text-[#4A443C]">
-          A server-side cart session is required before an order can be placed. The current catalogue is a static preview,
-          so checkout will confirm availability once the catalog and cart are connected.
+      <section
+        aria-labelledby="checkout-summary-heading"
+        className="mb-8 rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-6 sm:p-8"
+      >
+        <div className="flex items-baseline justify-between gap-4">
+          <h2
+            id="checkout-summary-heading"
+            className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]"
+          >
+            Order summary
+          </h2>
+          <span className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#8A8174]">Indicative</span>
+        </div>
+
+        {cartItems.length === 0 ? (
+          <p className="mt-4 font-sans text-xs leading-relaxed text-[#665D50]">
+            Your bag is empty.{" "}
+            <Link href={siteConfig.routes.shop} className="underline underline-offset-4">
+              Explore the collection
+            </Link>{" "}
+            before placing an order.
+          </p>
+        ) : (
+          <ul className="mt-5 space-y-3 border-t border-[#E3DDD2] pt-4">
+            {cartItems.map((item) => (
+              <li key={item.productId} className="flex justify-between gap-4 font-sans text-xs text-[#4A443C]">
+                <span>
+                  {item.name} <span className="text-[#8A8174]">× {item.quantity}</span>
+                </span>
+                <span className="price-spacing">{formatCompactMoney(item.price * item.quantity)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-5 flex justify-between gap-4 border-t border-[#E3DDD2] pt-4 font-sans text-sm text-[#4A443C]">
+          <span>Subtotal</span>
+          <span className="price-spacing font-qilgabe text-lg text-[#201E1C]">{formatCompactMoney(subtotal)}</span>
+        </div>
+        <p className="mt-2 font-sans text-[10px] leading-relaxed text-[#857B6C]">
+          Shipping and discounts are recalculated on the server. Your final total is confirmed with your order.
         </p>
-      ) : null}
+
+        <div className="mt-5 border-t border-[#E3DDD2] pt-4">
+          <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#8A8174]">Payment method</p>
+          <p className="mt-2 flex items-center gap-2 font-sans text-sm text-[#201E1C]">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-4 w-4 items-center justify-center border border-[#201E1C] bg-[#201E1C] text-[10px] text-[#FAF8F5]"
+            >
+              ✓
+            </span>
+            Cash on Delivery (COD)
+          </p>
+          <p className="mt-2 font-sans text-[10px] leading-relaxed text-[#857B6C]">
+            Pay in cash when your order arrives. No card details are collected on this site.
+          </p>
+        </div>
+      </section>
 
       {result?.ok ? (
         <section className="mb-8 rounded-none border border-[#D8D0C3] bg-[#FAF8F5] p-6">
@@ -269,9 +328,6 @@ export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
               className="mt-2 w-full rounded-none border border-[#D8D0C3] bg-white px-4 py-3 font-sans text-sm outline-hidden focus:border-[#201E1C]"
             />
           </div>
-          <p className="rounded-none bg-[#E3DDD2] px-4 py-3 font-sans text-xs leading-relaxed text-[#4A443C]">
-            Payment is cash on delivery. Card details are never collected on this site.
-          </p>
           {error ? (
             <p role="alert" className="font-sans text-xs text-[#7D3B2E]">
               {error}
@@ -279,7 +335,7 @@ export default function CheckoutForm({ cartReady }: { cartReady: boolean }) {
           ) : null}
           <button
             type="submit"
-            disabled={pending || !idempotencyKey}
+            disabled={pending || !idempotencyKey || cartItems.length === 0}
             className="w-full rounded-none bg-[#201E1C] px-6 py-4 font-sans text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] disabled:opacity-60"
           >
             {pending ? "Placing order..." : "Place order"}

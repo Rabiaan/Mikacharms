@@ -1,11 +1,11 @@
 export interface SecurityHeaderOptions {
   nonce: string;
-  supabaseHost: string | null;
+  authHost: string | null;
   isProduction: boolean;
 }
 
 export function buildSecurityHeaders(options: SecurityHeaderOptions): Record<string, string> {
-  const supabaseSource = options.supabaseHost ? ` https://${options.supabaseHost}` : "";
+  const authSource = options.authHost ? ` https://${options.authHost}` : "";
   const contentSecurityPolicy = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${options.nonce}' 'strict-dynamic'`,
@@ -13,8 +13,8 @@ export function buildSecurityHeaders(options: SecurityHeaderOptions): Record<str
     "style-src 'self' 'unsafe-inline'",
     "style-src-attr 'unsafe-inline'",
     "font-src 'self'",
-    `img-src 'self' data: https://images.unsplash.com https://images.pexels.com${supabaseSource}`,
-    `connect-src 'self'${supabaseSource}`,
+    `img-src 'self' data: https://images.unsplash.com https://images.pexels.com${authSource}`,
+    `connect-src 'self'${authSource}`,
     "frame-ancestors 'none'",
     "form-action 'self'",
     "base-uri 'self'",

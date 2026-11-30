@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductDetailActions from "@/components/products/ProductDetailActions";
 import ProductGrid from "@/components/products/ProductGrid";
+import RingSizeGuide from "@/components/products/RingSizeGuide";
 import PageShell from "@/components/site/PageShell";
 import { siteConfig } from "@/config/site";
 import { getAllProducts, getProductBySlug } from "@/lib/products";
@@ -76,6 +77,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
 
           <ProductDetailActions product={product} />
+
+          {product.categorySlug === "rings" ? <RingSizeGuide /> : null}
 
           <div className="mt-10">
             <h2 className="font-serif text-title uppercase tracking-[0.08em] text-[#201E1C]">The details</h2>

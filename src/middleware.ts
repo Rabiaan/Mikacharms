@@ -1,9 +1,12 @@
-import { createServerClient } from "@supabase/ssr";
-import { NextResponse, type NextRequest } from "next/server";
-import { getPublicEnvOrNull, getSupabasePublishableKey } from "@/lib/env/public";
+import { NextRequest } from "next/server";
+import { auth } from "@/lib/auth/server";
+import { getNeonEnv } from "@/lib/env/neon";
 import { buildSecurityHeaders } from "@/lib/security/headers";
 
-let hasWarnedMissingEnv = false;
+const authMiddleware = auth.middleware({
+  loginUrl: "/login",
+  publicRoutes: ["/login", "/signup", "/forgot-password", "/reset-password"]
+});
 
 function createNonce(): string {
   const bytes = new Uint8Array(16);
@@ -15,34 +18,13 @@ export async function middleware(request: NextRequest) {
   const nonce = createNonce();
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  const authRequest = new NextRequest(request, { headers: requestHeaders });
+  const response = await authMiddleware(authRequest);
 
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
-  const env = getPublicEnvOrNull();
-  let supabaseHost: string | null = null;
-
-  if (env) {
-    supabaseHost = new URL(env.NEXT_PUBLIC_SUPABASE_URL).hostname;
-    const supabase = createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, getSupabasePublishableKey(env), {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-        }
-      }
-    });
-
-    await supabase.auth.getUser();
-  } else if (!hasWarnedMissingEnv) {
-    console.warn("Supabase public environment variables are not configured");
-    hasWarnedMissingEnv = true;
-  }
-
+  const authHost = new URL(getNeonEnv().NEON_AUTH_BASE_URL).hostname;
   const securityHeaders = buildSecurityHeaders({
     nonce,
-    supabaseHost,
+    authHost,
     isProduction: process.env.NODE_ENV === "production"
   });
 
@@ -54,5 +36,13 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*", "/checkout/:path*", "/admin/:path*", "/login/:path*", "/signup/:path*"]
+  matcher: [
+    "/account/:path*",
+    "/checkout/:path*",
+    "/admin/:path*",
+    "/login/:path*",
+    "/signup/:path*",
+    "/forgot-password/:path*",
+    "/reset-password/:path*"
+  ]
 };

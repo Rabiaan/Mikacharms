@@ -1,26 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { QueryResultRow } from "pg";
 import PageShell from "@/components/site/PageShell";
 import { siteConfig } from "@/config/site";
 import { requireUser } from "@/lib/auth-guard";
+import { query } from "@/lib/db";
 import { formatMoney } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: `Orders | ${siteConfig.brand.name}` };
 
+interface OrderRow extends QueryResultRow {
+  order_number: string;
+  total: string | number;
+  payment_status: string;
+  order_status: string;
+  created_at: Date | string;
+}
+
 export default async function AccountOrdersPage() {
-  const { supabase, userId } = await requireUser();
-  const { data: orders } = await supabase
-    .from("orders")
-    .select("order_number, total, payment_status, order_status, created_at")
-    .eq("user_id", userId)
-    .order("created_at", { ascending: false })
-    .range(0, 49);
+  const { userId } = await requireUser();
+  const { rows: orders } = await query<OrderRow>(
+    "select order_number, total, payment_status, order_status, created_at from public.orders where user_id = $1 order by created_at desc limit 50",
+    [userId],
+    userId
+  );
 
   return (
     <PageShell eyebrow="Your account" title="Orders" breadcrumb="Orders" description="Your most recent orders.">
-      {orders && orders.length > 0 ? (
+      {orders.length > 0 ? (
         <ul className="space-y-4">
           {orders.map((order) => (
             <li key={order.order_number} className="rounded-none border border-[#E3DDD2] bg-[#FAF8F5] p-6">
@@ -31,7 +40,7 @@ export default async function AccountOrdersPage() {
                     {new Date(order.created_at).toLocaleDateString()} · {order.order_status} · {order.payment_status}
                   </p>
                 </div>
-                <span className="font-qilgabe text-lg text-[#201E1C]">{formatMoney(order.total)}</span>
+                <span className="font-qilgabe text-lg text-[#201E1C]">{formatMoney(Number(order.total))}</span>
               </div>
             </li>
           ))}

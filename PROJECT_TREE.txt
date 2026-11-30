@@ -1,23 +1,31 @@
 MIKUCHARMS project tree
-Generated: 2026-11-27
-Excluded: node_modules/ and .next/ contents (generated artifacts)
+Generated: 2026-11-30
+Excluded: node_modules/, .next/, .git/, local env files, .neon/ contents, generated artifacts
 
 .
 ├── .env.example
 ├── .gitignore
-├── .next/ (excluded)
+├── .neon/
 ├── AGENTS.md
 ├── AUDIT-REPORT.md
+├── DATABASE_CONTEXT.md
 ├── eslint.config.mjs
 ├── font/
+│   ├── PlusJakartaSans-OFL.txt
 │   └── Qilgabe.otf
+├── neon.ts
+├── neon/
+│   └── migrations/
+│       ├── 0001_core.sql
+│       ├── 0002_functions.sql
+│       └── 0003_app_role.sql
 ├── next-env.d.ts
 ├── next.config.mjs
-├── node_modules/ (excluded)
 ├── package-lock.json
 ├── package.json
 ├── postcss.config.mjs
 ├── PROJECT-STATUS.md
+├── PROJECT_TREE.txt
 ├── public/
 │   └── assets/
 │       └── images/
@@ -31,69 +39,135 @@ Excluded: node_modules/ and .next/ contents (generated artifacts)
 ├── README.md
 ├── scripts/
 │   ├── check-secrets.ts
-│   └── seed.ts
+│   ├── migrate-neon.ts
+│   └── seed-neon.ts
 ├── src/
 │   ├── app/
 │   │   ├── actions/
+│   │   │   ├── auth.ts
 │   │   │   ├── checkout.ts
 │   │   │   └── order-lookup.ts
+│   │   ├── api/
+│   │   │   └── auth/
+│   │   │       └── [...path]/
+│   │   │           └── route.ts
+│   │   ├── about/
+│   │   │   └── page.tsx
+│   │   ├── account/
+│   │   │   ├── addresses/
+│   │   │   │   └── page.tsx
+│   │   │   ├── orders/
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── cart/
+│   │   │   └── page.tsx
+│   │   ├── checkout/
+│   │   │   └── page.tsx
+│   │   ├── collections/
+│   │   │   └── [slug]/
+│   │   │       └── page.tsx
+│   │   ├── contact/
+│   │   │   └── page.tsx
+│   │   ├── faq/
+│   │   │   └── page.tsx
+│   │   ├── forgot-password/
+│   │   │   └── page.tsx
 │   │   ├── globals.css
 │   │   ├── layout.tsx
-│   │   └── page.tsx
+│   │   ├── materials-care/
+│   │   │   └── page.tsx
+│   │   ├── order/
+│   │   │   └── success/
+│   │   │       └── page.tsx
+│   │   ├── page.tsx
+│   │   ├── privacy/
+│   │   │   └── page.tsx
+│   │   ├── products/
+│   │   │   └── [slug]/
+│   │   │       └── page.tsx
+│   │   ├── reset-password/
+│   │   │   └── page.tsx
+│   │   ├── search/
+│   │   │   └── page.tsx
+│   │   ├── shipping-returns/
+│   │   │   └── page.tsx
+│   │   ├── shop/
+│   │   │   └── page.tsx
+│   │   ├── signup/
+│   │   │   └── page.tsx
+│   │   ├── terms/
+│   │   │   └── page.tsx
+│   │   ├── track-order/
+│   │   │   └── page.tsx
+│   │   └── wishlist/
+│   │       └── page.tsx
 │   ├── components/
-│   │   ├── HomeAnimations.tsx
+│   │   ├── auth/
+│   │   │   └── AuthForm.tsx
 │   │   ├── home/
 │   │   │   ├── AboutSection.tsx
 │   │   │   ├── CategoryQuadrants.tsx
 │   │   │   ├── CollectionStory.tsx
 │   │   │   ├── Hero.tsx
 │   │   │   ├── ProductCatalog.tsx
-│   │   │   └── Ticker.tsx
+│   │   │   ├── ProductCatalogTabs.tsx
+│   │   │   ├── Ticker.tsx
+│   │   │   └── ticker.css
+│   │   ├── HomeAnimations.tsx
+│   │   ├── orders/
+│   │   │   ├── CheckoutForm.tsx
+│   │   │   └── OrderLookupForm.tsx
 │   │   ├── products/
 │   │   │   ├── CatalogToolbar.tsx
 │   │   │   ├── CategoryQuickAdd.tsx
 │   │   │   ├── CollectionQuantity.tsx
-│   │   │   └── ProductCard.tsx
-│   │   └── site/
-│   │       ├── Breadcrumbs.tsx
-│   │       ├── CartDrawer.tsx
-│   │       ├── Footer.tsx
-│   │       ├── icons.tsx
-│   │       ├── Navbar.tsx
-│   │       ├── SearchOverlay.tsx
-│   │       ├── Skeletons.tsx
-│   │       ├── StoreProvider.tsx
-│   │       └── Toast.tsx
+│   │   │   ├── ProductCard.tsx
+│   │   │   ├── ProductDetailActions.tsx
+│   │   │   ├── ProductGrid.tsx
+│   │   │   └── RingSizeGuide.tsx
+│   │   ├── site/
+│   │   │   ├── Breadcrumbs.tsx
+│   │   │   ├── CartDrawer.tsx
+│   │   │   ├── ContentPage.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   ├── icons.tsx
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── PageShell.tsx
+│   │   │   ├── SearchOverlay.tsx
+│   │   │   ├── Skeletons.tsx
+│   │   │   ├── StoreProvider.tsx
+│   │   │   └── Toast.tsx
+│   │   └── ui/
+│   │       ├── IconButton.tsx
+│   │       └── Select.tsx
 │   ├── config/
 │   │   └── site.ts
+│   ├── hooks/
+│   │   └── useStore.ts
 │   ├── lib/
+│   │   ├── auth/
+│   │   │   ├── client.ts
+│   │   │   └── server.ts
+│   │   ├── auth-guard.ts
+│   │   ├── db.ts
 │   │   ├── env/
+│   │   │   ├── neon.ts
 │   │   │   ├── public.ts
 │   │   │   └── server.ts
 │   │   ├── env.ts
 │   │   ├── products.ts
 │   │   ├── security/
-│   │   │   ├── cookie-names.ts
 │   │   │   ├── headers.ts
 │   │   │   ├── rate-limit.ts
-│   │   │   ├── request.ts
-│   │   │   └── session.ts
-│   │   ├── supabase/
-│   │   │   ├── admin.ts
-│   │   │   ├── client.ts
-│   │   │   └── server.ts
+│   │   │   └── request.ts
+│   │   ├── store-context.ts
 │   │   └── utils.ts
 │   ├── middleware.ts
 │   └── types/
-│       ├── database.ts
 │       ├── product.ts
 │       └── store.ts
-├── supabase/
-│   └── migrations/
-│       ├── 20261126000000_core_schema.sql
-│       ├── 20261126000100_rls.sql
-│       ├── 20261126000200_functions.sql
-│       └── 20261127000000_phase0_security.sql
+├── SUPABASE_SETUP.md
+├── tests/
+│   └── money.test.ts
 ├── tsconfig.json
-├── tsconfig.tsbuildinfo
 └── wordpress-headless-plan.txt

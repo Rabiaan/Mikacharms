@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { useStore } from "@/hooks/useStore";
@@ -14,9 +15,10 @@ import {
   UserIcon
 } from "@/components/site/icons";
 import IconButton from "@/components/ui/IconButton";
-import { createClient } from "@/lib/supabase/client";
+import { authClient } from "@/lib/auth/client";
 
 export default function Navbar() {
+  const router = useRouter();
   const { cartCount, wishlistCount, setCartOpen, setSearchOpen } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -24,23 +26,21 @@ export default function Navbar() {
   const accountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const supabase = createClient();
-    if (!supabase) {
-      return;
-    }
     let active = true;
 
-    void supabase.auth.getUser().then(({ data }) => {
-      if (active) setUserEmail(data.user?.email ?? null);
-    });
+    const refresh = () => {
+      void authClient.getSession().then(({ data }) => {
+        if (active) setUserEmail(data?.user?.email ?? null);
+      }).catch(() => {
+        if (active) setUserEmail(null);
+      });
+    };
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUserEmail(session?.user.email ?? null);
-    });
-
+    refresh();
+    window.addEventListener("focus", refresh);
     return () => {
       active = false;
-      listener.subscription.unsubscribe();
+      window.removeEventListener("focus", refresh);
     };
   }, []);
 
@@ -79,11 +79,10 @@ export default function Navbar() {
   }, []);
 
   const signOut = async () => {
-    const supabase = createClient();
-    if (supabase) {
-      await supabase.auth.signOut();
-    }
+    await authClient.signOut();
+    setUserEmail(null);
     setAccountOpen(false);
+    router.refresh();
   };
 
   return (
