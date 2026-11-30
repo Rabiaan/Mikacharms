@@ -4,7 +4,7 @@ This file keeps its historical name but supersedes the former Supabase setup gui
 
 ## 1. Link the Neon project
 
-The known Neon target is recorded in `DATABASE_CONTEXT.md`: organization, project, production branch, branch ID, and database name. Do not copy connection values or secrets into tracked documentation.
+Link the repository to your Neon project and production branch with `neon init`. Project identifiers, branch identifiers, and database names belong in local CLI context or the dashboard, not in tracked documentation. Do not copy connection values or secrets into tracked documentation.
 
 From the repository root:
 

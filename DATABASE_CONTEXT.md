@@ -6,12 +6,11 @@ Last updated: 2026-11-30. This describes the repository state; it is not a live 
 
 ## 1. Neon target
 
-- Organization: `org-proud-thunder-72376165`
-- Project: `muddy-resonance-35496643`
-- Branch: `production` / `br-long-forest-bemjswgm`
-- Database: `neondb`
+- Project linkage and branch selection are intentionally not recorded in tracked docs.
+- Use the Neon CLI context or dashboard to select the intended project and branch.
+- Database names are environment-specific and must be read from the Neon dashboard or CLI.
 
-Connection values, auth URLs, and secrets live only in the Neon dashboard, the local environment, and the deployment secret store. No values are reproduced in this file.
+Project identifiers, branch identifiers, connection values, auth URLs, and secrets live only in the Neon dashboard, the local environment, and the deployment secret store. No values are reproduced in this file.
 
 ## 2. Environment variable names
 
