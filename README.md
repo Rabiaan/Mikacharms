@@ -82,8 +82,6 @@ Values are intentionally omitted. Only `NEXT_PUBLIC_SITE_URL` is browser-safe; a
 | `npm run db:neon:migrate` | Apply tracked SQL in `neon/migrations/` |
 | `npm run db:neon:seed` | Seed local catalog data and optionally promote an admin |
 
-See `SUPABASE_SETUP.md` (now the Neon setup guide) for `neon init` and `neon deploy` usage.
-
 ## Creating the first admin
 
 Create the account through Neon Auth. If `SEED_ADMIN_EMAIL` is set during local seeding, the seed script promotes that existing Neon Auth profile to `admin`; it does not create an account or password. Passwords cannot be migrated from the former provider, so users must sign up or reset through Neon Auth. Do not place admin credentials in tracked files.
